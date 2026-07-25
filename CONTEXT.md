@@ -1,6 +1,6 @@
 # Visitor Campaign Localization
 
-This context describes how a Japanese tourism-facing business turns trusted source material into market-specific promotional assets without changing the underlying business facts. The MVP focuses on traditional-craft workshop providers in Kyoto.
+This context describes how a tourism-facing business in Japan turns trusted source material into market-specific promotional assets without changing the underlying business facts. The hackathon demo uses a traditional-craft workshop provider in Kyoto, but business eligibility is not limited to that category or location.
 
 ## Language
 
@@ -28,6 +28,10 @@ _Avoid_: Generated fact, model knowledge
 The fixed pairing of a visitor market and its intended publishing platform. The MVP Campaign Targets are China–RedNote and Singapore–Instagram.
 _Avoid_: Locale, language, audience
 
+**Localization Request**:
+One request to transform a Source Post and Campaign Details into a Campaign Pack for exactly one selected Campaign Target.
+_Avoid_: Job, campaign, generation
+
 **Visitor Audience**:
 Independent leisure travelers from mainland China or Singapore who are considering bookable cultural experiences in Kyoto. Age, gender, and income characteristics are not assumed without Market Evidence.
 _Avoid_: Foreigners, tourists, overseas audience
@@ -45,5 +49,5 @@ The reviewable record of Market Evidence and the Market Signals derived from it 
 _Avoid_: Research output, citations, market comparison
 
 **Campaign Visual**:
-An editable, market-specific visual composition derived from the Source Post image without replacing or inventing what the image depicts. A Campaign Pack may contain multiple Campaign Visuals arranged as a carousel.
+A market-specific visual composition derived from the Source Post image without replacing or inventing what the image depicts. A Campaign Pack may contain multiple Campaign Visuals arranged as a carousel.
 _Avoid_: Generated image, edited photo, media
