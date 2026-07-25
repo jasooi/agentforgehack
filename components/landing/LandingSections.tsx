@@ -55,7 +55,7 @@ export function HeroSection() {
           transition={{ duration: 0.6 }}
         >
           <h1 className="text-4xl font-bold leading-tight tracking-tight text-foreground lg:text-5xl">
-            Localize Kyoto Craft Experiences for International Visitors
+            Localize Japanese Craft Experiences for International Visitors
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             AI researches overseas markets and creates localized promotional

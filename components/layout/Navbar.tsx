@@ -22,7 +22,7 @@ export function Navbar() {
         <Link href="/" className="flex items-center gap-2">
           <Scroll className="h-6 w-6 text-primary" />
           <span className="text-lg font-semibold tracking-tight text-foreground">
-            Kyoto Craft
+            Japan Craft
           </span>
         </Link>
 

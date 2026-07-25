@@ -1,10 +1,10 @@
 export const businessProfile = {
-  name: "Kyoto Indigo Workshop",
-  nameJp: "京都藍染工房",
+  name: "Sakura Indigo Workshop",
+  nameJp: "桜藍染工房",
   category: "Traditional Craft",
   hours: "10:00 – 18:00 (Closed Tuesdays)",
   location: "Higashiyama-ku, Kyoto",
-  bookingUrl: "https://kyoto-indigo-craft.jp/reserve",
+  bookingUrl: "https://sakura-indigo-craft.jp/reserve",
   description:
     "体験工房で藍染めの伝統を学び、自分だけの作品を作り上げましょう。",
 };
@@ -60,7 +60,7 @@ export const agentStatuses = [
     status: "completed" as const,
     progress: 100,
     logs: [
-      "Retrieved RedNote trending keywords for Kyoto crafts",
+      "Retrieved RedNote trending keywords for Japanese crafts",
       "Analyzed top 10 RedNote posts about traditional dyeing",
       "Compiled market evidence report",
     ],
@@ -135,16 +135,16 @@ export const localizedCaption = {
 export const evidenceReport = [
   {
     id: "ev-001",
-    title: "RedNote Kyoto Craft Trending Keywords",
+    title: "RedNote Japanese Craft Trending Keywords",
     source: "Xiaohongshu Hot Search API",
     timestamp: "2025-07-24 14:32 UTC+8",
     confidence: "High",
-    signal: "Traditional craft experiences rank #3 in Kyoto travel searches",
+    signal: "Traditional craft experiences rank #3 in Japan travel searches",
     verified: true,
   },
   {
     id: "ev-002",
-    title: "Top RedNote Posts – Kyoto Dyeing Workshops",
+    title: "Top RedNote Posts – Japanese Dyeing Workshops",
     source: "RedNote Content Analysis",
     timestamp: "2025-07-24 14:28 UTC+8",
     confidence: "High",
@@ -153,11 +153,11 @@ export const evidenceReport = [
   },
   {
     id: "ev-003",
-    title: "Chinese Traveler Preferences – Kyoto 2025",
+    title: "Chinese Traveler Preferences – Japan 2025",
     source: "CTrip Travel Insights Report",
     timestamp: "2025-07-20 09:00 UTC+8",
     confidence: "Medium",
-    signal: "Experiential tourism up 45% YoY among Chinese visitors to Kyoto",
+    signal: "Experiential tourism up 45% YoY among Chinese visitors to Japan",
     verified: true,
   },
   {

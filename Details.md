@@ -1,8 +1,8 @@
-# Kyoto Craft Campaign Localizer — Frontend Build Details
+# Japan Craft Campaign Localizer — Frontend Build Details
 
 ## Overview
 
-A complete frontend application for helping traditional craft workshop providers in Kyoto localize Japanese promotional campaigns for overseas visitors. Built as a premium AI SaaS interface with Japanese minimalist aesthetics.
+A complete frontend application for helping traditional craft workshop providers and small vendors across Japan localize Japanese promotional campaigns for overseas visitors. Built as a premium AI SaaS interface with Japanese minimalist aesthetics.
 
 ## Tech Stack
 
@@ -33,7 +33,7 @@ A complete frontend application for helping traditional craft workshop providers
 
 ### 2. Dashboard (`/dashboard`)
 - Top navigation bar
-- Business Profile card (Kyoto Indigo Workshop mock data with category, hours, location, booking URL)
+- Business Profile card (Sakura Indigo Workshop mock data with category, hours, location, booking URL)
 - Recent Campaigns section with status badges and dates
 - Activity sidebar with timeline of previous AI jobs
 - "New Campaign" button linking to creator
@@ -73,7 +73,7 @@ All components are modular and reusable:
 ## Mock Data
 
 All data is mocked in `lib/mock/data.ts` — no backend calls or API routes:
-- Business profile (Kyoto Indigo Workshop)
+- Business profile (Sakura Indigo Workshop)
 - Recent campaigns (3 entries)
 - Campaign targets (China–RedNote, Singapore–Instagram)
 - AI agent statuses (5 agents with logs)

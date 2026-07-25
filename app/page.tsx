@@ -16,7 +16,7 @@ export default function HomePage() {
       </main>
       <footer className="border-t border-border py-8">
         <div className="mx-auto max-w-7xl px-6 text-center text-sm text-muted-foreground">
-          Kyoto Craft Campaign Localizer — AI-powered localization for traditional craft experiences
+          Japan Craft Campaign Localizer — AI-powered localization for traditional craft experiences across Japan
         </div>
       </footer>
     </div>

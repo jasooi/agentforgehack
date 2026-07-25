@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kyoto Craft Campaign Localizer",
+  title: "Japan Craft Campaign Localizer",
   description:
-    "AI-powered localization for traditional craft experiences in Kyoto",
+    "AI-powered localization for traditional craft experiences across Japan",
 };
 
 export default function RootLayout({
