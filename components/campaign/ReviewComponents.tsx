@@ -1,205 +1,270 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import React, { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Download,
-  CheckCircle,
-  ExternalLink,
-  Clock,
-  Shield,
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ExternalLinkIcon,
+  HeartIcon,
+  LightbulbIcon,
+  MessageCircleIcon,
+  ShieldCheckIcon,
 } from "lucide-react";
-import { campaignImages, localizedCaption, evidenceReport } from "@/lib/mock/data";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import type {
+  ComparisonRow,
+  EvidenceItem,
+  LocalizedField,
+} from "@/lib/types";
 
-export function VisualCarousel() {
-  const [current, setCurrent] = useState(0);
-
-  const next = () => setCurrent((prev) => (prev + 1) % campaignImages.length);
-  const prev = () =>
-    setCurrent(
-      (prev) => (prev - 1 + campaignImages.length) % campaignImages.length
-    );
+export function VisualCarousel({
+  slides,
+}: {
+  slides: { image: string; overlayTitle: string; overlaySub: string }[];
+}) {
+  const [i, setI] = useState(0);
+  const go = (d: number) =>
+    setI((prev) => (prev + d + slides.length) % slides.length);
+  const slide = slides[i];
 
   return (
-    <Card className="border-border bg-card">
-      <CardHeader>
-        <CardTitle className="text-lg font-semibold">Campaign Visual</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="relative overflow-hidden rounded-xl bg-muted">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="aspect-video w-full"
-            >
-              <img
-                src={campaignImages[current].url}
-                alt={campaignImages[current].label}
-                className="h-full w-full object-cover"
-              />
-            </motion.div>
-          </AnimatePresence>
-          <div className="absolute inset-0 flex items-center justify-between p-4">
-            <Button
-              variant="secondary"
-              size="icon"
-              className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white"
-              onClick={prev}
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </Button>
-            <Button
-              variant="secondary"
-              size="icon"
-              className="h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm hover:bg-white"
-              onClick={next}
-            >
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-          </div>
-        </div>
-        <div className="mt-4 flex items-center justify-between">
-          <p className="text-sm text-muted-foreground">
-            {campaignImages[current].label}
-          </p>
-          <Button variant="outline" size="sm" className="gap-2">
-            <Download className="h-4 w-4" />
-            Download
-          </Button>
-        </div>
-      </CardContent>
+    <Card className="overflow-hidden shadow-card">
+      <div className="relative aspect-[4/5] bg-ink/5">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={i}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+            className="absolute inset-0"
+          >
+            <img
+              src={slide.image}
+              alt={`カルーセル ${i + 1} 枚目：${slide.overlayTitle}`}
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+              <p className="text-lg font-bold leading-snug">
+                {slide.overlayTitle}
+              </p>
+              <p className="mt-1 text-sm text-white/80">{slide.overlaySub}</p>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        <button
+          onClick={() => go(-1)}
+          aria-label="前のスライド"
+          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-ink shadow-card outline-none hover:bg-white focus-visible:ring-4 focus-visible:ring-white/50"
+        >
+          <ChevronLeftIcon className="h-4 w-4" />
+        </button>
+        <button
+          onClick={() => go(1)}
+          aria-label="次のスライド"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-ink shadow-card outline-none hover:bg-white focus-visible:ring-4 focus-visible:ring-white/50"
+        >
+          <ChevronRightIcon className="h-4 w-4" />
+        </button>
+      </div>
+      <div className="flex items-center justify-center gap-2 py-3">
+        {slides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setI(idx)}
+            aria-label={`スライド ${idx + 1} へ`}
+            className={`h-2 rounded-full transition-all ${
+              idx === i ? "w-6 bg-crimson" : "w-2 bg-black/15"
+            }`}
+          />
+        ))}
+      </div>
     </Card>
   );
 }
 
-export function CampaignPackCard() {
+export function LocalizedFieldCard({ field }: { field: LocalizedField }) {
   return (
-    <Card className="border-border bg-card">
-      <CardHeader>
-        <CardTitle className="text-lg font-semibold">Localized Caption</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div>
-          <h3 className="mb-2 text-xl font-bold text-foreground">
-            {localizedCaption.title}
-          </h3>
-          <div className="rounded-xl bg-muted/50 p-4">
-            <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">
-              {localizedCaption.body}
-            </p>
-          </div>
-        </div>
-        <div>
-          <p className="mb-2 text-sm font-medium text-foreground">Hashtags</p>
-          <div className="flex flex-wrap gap-2">
-            {localizedCaption.hashtags.map((tag) => (
-              <Badge key={tag} variant="secondary" className="text-xs">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-        </div>
-        <Button className="w-full bg-primary hover:bg-primary/90">
-          {localizedCaption.cta}
-        </Button>
-      </CardContent>
-    </Card>
-  );
-}
-
-export function EvidenceAccordion() {
-  return (
-    <Card className="border-border bg-card">
-      <CardHeader>
-        <CardTitle className="text-lg font-semibold">Evidence Report</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <Accordion className="w-full">
-          {evidenceReport.map((item, index) => (
-            <AccordionItem key={item.id} value={item.id}>
-              <AccordionTrigger className="text-left">
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-medium">{item.title}</span>
-                  <ConfidenceBadge confidence={item.confidence} />
-                </div>
-              </AccordionTrigger>
-              <AccordionContent>
-                <div className="space-y-3 pl-2">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <ExternalLink className="h-3 w-3" />
-                    <span>{item.source}</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <Clock className="h-3 w-3" />
-                    <span>{item.timestamp}</span>
-                  </div>
-                  <div className="rounded-lg bg-muted/50 p-3">
-                    <p className="text-sm text-foreground">{item.signal}</p>
-                  </div>
-                  <div className="flex gap-2">
-                    {item.verified && (
-                      <Badge
-                        variant="outline"
-                        className="gap-1 border-green-200 bg-green-50 text-green-700"
-                      >
-                        <CheckCircle className="h-3 w-3" />
-                        Verified
-                      </Badge>
-                    )}
-                    <Badge
-                      variant="outline"
-                      className="gap-1 border-blue-200 bg-blue-50 text-blue-700"
-                    >
-                      Live Retrieved
-                    </Badge>
-                    {item.confidence === "High" && (
-                      <Badge
-                        variant="outline"
-                        className="gap-1 border-purple-200 bg-purple-50 text-purple-700"
-                      >
-                        <Shield className="h-3 w-3" />
-                        High Confidence
-                      </Badge>
-                    )}
-                  </div>
-                </div>
-              </AccordionContent>
-            </AccordionItem>
+    <div className="rounded-2xl border border-black/[0.06] bg-white p-5 shadow-card">
+      <div className="mb-2 flex items-center gap-2">
+        <span className="font-jp text-xs font-semibold text-ink">
+          {field.labelJp}
+        </span>
+        <span className="text-[10px] uppercase tracking-wider text-ink/40">
+          {field.labelEn}
+        </span>
+      </div>
+      <p className="text-sm leading-relaxed text-ink">{field.value}</p>
+      <p className="mt-3 rounded-xl bg-canvas px-3 py-2.5 font-jp text-xs leading-relaxed text-ink/60">
+        {field.meaningCheckJp}
+      </p>
+      {(field.factRefs.length > 0 || field.signalRefs.length > 0) && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {field.factRefs.map((r) => (
+            <Badge
+              key={r}
+              className="border-indigo-craft/20 bg-indigo-craft/10 text-indigo-craft"
+            >
+              <ShieldCheckIcon className="h-3 w-3" />
+              {r}
+            </Badge>
           ))}
-        </Accordion>
-      </CardContent>
-    </Card>
+          {field.signalRefs.map((r) => (
+            <Badge
+              key={r}
+              className="border-crimson/20 bg-crimson-soft text-crimson"
+            >
+              <LightbulbIcon className="h-3 w-3" />
+              {r}
+            </Badge>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
-function ConfidenceBadge({ confidence }: { confidence: string }) {
-  const config: Record<string, string> = {
-    High: "bg-purple-50 text-purple-700 border-purple-200",
-    Medium: "bg-blue-50 text-blue-700 border-blue-200",
-    Low: "bg-gray-50 text-gray-600 border-gray-200",
-  };
-
+export function ComparisonTable({ rows }: { rows: ComparisonRow[] }) {
   return (
-    <Badge
-      variant="outline"
-      className={`text-xs ${config[confidence] || config.Medium}`}
-    >
-      {confidence}
-    </Badge>
+    <div className="overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-card">
+      <table className="w-full border-collapse text-sm">
+        <thead>
+          <tr className="bg-canvas text-left">
+            <th className="px-4 py-3 font-jp text-xs font-semibold text-ink/60">
+              観点
+            </th>
+            <th className="px-4 py-3 font-jp text-xs font-semibold text-ink/60">
+              日本語ソース
+            </th>
+            <th className="px-4 py-3 font-jp text-xs font-semibold text-crimson">
+              ターゲット市場
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr
+              key={row.dimensionEn}
+              className="border-t border-black/[0.06] align-top"
+            >
+              <td className="px-4 py-3">
+                <p className="font-jp text-xs font-semibold text-ink">
+                  {row.dimensionJp}
+                </p>
+                <p className="text-[10px] uppercase tracking-wider text-ink/40">
+                  {row.dimensionEn}
+                </p>
+              </td>
+              <td className="px-4 py-3 font-jp text-xs leading-relaxed text-ink/70">
+                {row.source}
+              </td>
+              <td className="bg-crimson-soft/40 px-4 py-3 font-jp text-xs leading-relaxed text-ink">
+                {row.target}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export function EvidenceAccordion({ items }: { items: EvidenceItem[] }) {
+  const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
+  return (
+    <div className="space-y-2">
+      {items.map((item) => {
+        const isOpen = open === item.id;
+        const isInference = item.kind === "inference";
+        return (
+          <div
+            key={item.id}
+            className={`overflow-hidden rounded-2xl border transition-shadow ${
+              isInference
+                ? "border-dashed border-crimson/40 bg-crimson-soft/30"
+                : isOpen
+                ? "border-crimson/20 bg-white shadow-card"
+                : "border-black/[0.06] bg-white"
+            }`}
+          >
+            <button
+              onClick={() => setOpen(isOpen ? null : item.id)}
+              aria-expanded={isOpen}
+              className="flex w-full items-center gap-3 px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-crimson/30"
+            >
+              <Badge
+                className={
+                  isInference
+                    ? "border-crimson/20 bg-crimson-soft text-crimson"
+                    : "border-indigo-craft/20 bg-indigo-craft/10 text-indigo-craft"
+                }
+              >
+                {isInference ? (
+                  <LightbulbIcon className="h-3 w-3" />
+                ) : (
+                  <ShieldCheckIcon className="h-3 w-3" />
+                )}
+                {isInference ? "推論 · Inference" : item.provider}
+              </Badge>
+              <span className="min-w-0 flex-1 truncate font-jp text-sm text-ink">
+                {item.title}
+              </span>
+              <ChevronDownIcon
+                className={`h-4 w-4 shrink-0 text-ink/40 transition-transform ${
+                  isOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  <div className="border-t border-black/[0.06] px-4 py-3 text-sm">
+                    <p className="leading-relaxed text-ink/70">{item.excerpt}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-ink/50">
+                      <span className="inline-flex items-center gap-1">
+                        <ExternalLinkIcon className="h-3 w-3" />
+                        {item.url}
+                      </span>
+                      <span>
+                        {item.publishedAt
+                          ? `公開 ${item.publishedAt}`
+                          : "公開日不明（recent とは表示しません）"}
+                      </span>
+                      <span>取得 {item.retrievedAt}</span>
+                    </div>
+                    {item.engagement && (
+                      <div className="mt-2 flex items-center gap-4 text-xs text-ink/50">
+                        <span className="inline-flex items-center gap-1">
+                          <ShieldCheckIcon className="h-3 w-3" /> 保存{" "}
+                          {item.engagement.saves?.toLocaleString()}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <HeartIcon className="h-3 w-3" /> いいね{" "}
+                          {item.engagement.likes?.toLocaleString()}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <MessageCircleIcon className="h-3 w-3" /> コメント{" "}
+                          {item.engagement.comments?.toLocaleString()}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
   );
 }

@@ -1,145 +1,175 @@
 "use client";
 
+import React from "react";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
 import {
-  Bot,
-  CheckCircle,
-  Clock,
-  Loader2,
-  Search,
-  Globe,
-  Brush,
-  Shield,
-  Package,
+  AlertTriangleIcon,
+  CheckIcon,
+  Loader2Icon,
+  RotateCcwIcon,
 } from "lucide-react";
-import { agentStatuses, timelineSteps } from "@/lib/mock/data";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import type { PipelineStage, StageStatus } from "@/lib/types";
 
-const agentIcons: Record<string, React.ElementType> = {
-  research: Search,
-  localization: Globe,
-  visual: Brush,
-  factcheck: Shield,
-  packaging: Package,
+const STATUS_META: Record<
+  StageStatus,
+  { tone: string; jp: string; en: string }
+> = {
+  completed: {
+    tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    jp: "完了",
+    en: "Completed",
+  },
+  running: {
+    tone: "bg-crimson-soft text-crimson border-crimson/20",
+    jp: "実行中",
+    en: "Running",
+  },
+  pending: {
+    tone: "bg-black/[0.04] text-ink/70 border-black/[0.06]",
+    jp: "待機中",
+    en: "Waiting",
+  },
+  failed: {
+    tone: "bg-amber-50 text-amber-700 border-amber-200",
+    jp: "失敗",
+    en: "Failed",
+  },
 };
 
-export function AgentCard({
-  agent,
-  index,
-}: {
-  agent: (typeof agentStatuses)[0];
-  index: number;
-}) {
-  const Icon = agentIcons[agent.id] || Bot;
+export function StatusBadge({ status }: { status: StageStatus }) {
+  const meta = STATUS_META[status];
+  return (
+    <Badge className={`${meta.tone} gap-1.5 text-xs`}>
+      {status === "running" && <Loader2Icon className="h-3 w-3 animate-spin" />}
+      {status === "completed" && <CheckIcon className="h-3 w-3" />}
+      {status === "failed" && <AlertTriangleIcon className="h-3 w-3" />}
+      {meta.jp}
+    </Badge>
+  );
+}
 
+export function AgentCard({
+  stage,
+  index,
+}: { stage: PipelineStage; index: number }) {
+  const active = stage.status === "running";
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.2 }}
+      transition={{ delay: index * 0.12, duration: 0.4 }}
     >
-      <Card className="border-border bg-card">
-        <CardContent className="p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="rounded-xl bg-primary/10 p-2.5">
-                <Icon className="h-5 w-5 text-primary" />
-              </div>
-              <div>
-                <h4 className="font-semibold text-foreground">{agent.name}</h4>
-              </div>
-            </div>
-            <StatusBadge status={agent.status} />
-          </div>
-          <Progress value={agent.progress} className="mb-3 h-2" />
-          <div className="space-y-1.5">
-            {agent.logs.slice(-2).map((log, i) => (
-              <p key={i} className="text-xs text-muted-foreground">
-                {log}
+      <Card
+        className={`p-6 transition-all shadow-card ${
+          active
+            ? "border-crimson/30 ring-1 ring-crimson/20 shadow-lift"
+            : ""
+        } ${stage.status === "pending" ? "opacity-60" : ""}`}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-start gap-3">
+            <span
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold ${
+                stage.status === "completed"
+                  ? "bg-emerald-50 text-emerald-700"
+                  : active
+                  ? "bg-crimson text-white"
+                  : "bg-black/[0.04] text-ink/50"
+              }`}
+            >
+              {stage.status === "completed" ? (
+                <CheckIcon className="h-4 w-4" />
+              ) : (
+                index + 1
+              )}
+            </span>
+            <div>
+              <h3 className="font-jp text-sm font-semibold text-ink">
+                {stage.nameJp}
+              </h3>
+              <p className="text-[11px] uppercase tracking-wider text-ink/40">
+                {stage.nameEn}
               </p>
-            ))}
+            </div>
           </div>
-        </CardContent>
+          <StatusBadge status={stage.status} />
+        </div>
+
+        {active && (
+          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
+            <motion.div
+              className="h-full w-1/3 rounded-full bg-crimson"
+              animate={{ x: ["-100%", "300%"] }}
+              transition={{
+                repeat: Infinity,
+                duration: 1.4,
+                ease: "easeInOut",
+              }}
+            />
+          </div>
+        )}
+
+        {stage.logs.length > 0 && (
+          <ul className="mt-4 space-y-1.5 border-t border-black/[0.06] pt-3">
+            {stage.logs.map((log, i) => (
+              <li
+                key={i}
+                className="flex items-start gap-2 text-xs text-ink/60"
+              >
+                <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-ink/30" />
+                <span className="font-mono">{log}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </Card>
     </motion.div>
   );
 }
 
-export function StatusBadge({
-  status,
-}: {
-  status: "running" | "completed" | "waiting";
-}) {
-  const config = {
-    running: {
-      label: "Running",
-      icon: Loader2,
-      className: "bg-blue-50 text-blue-700 border-blue-200",
-    },
-    completed: {
-      label: "Completed",
-      icon: CheckCircle,
-      className: "bg-green-50 text-green-700 border-green-200",
-    },
-    waiting: {
-      label: "Waiting",
-      icon: Clock,
-      className: "bg-gray-50 text-gray-600 border-gray-200",
-    },
-  };
-
-  const { label, icon: Icon, className } = config[status];
-
+export function AgentTimeline({ stages }: { stages: PipelineStage[] }) {
+  const currentIndex = stages.findIndex((s) => s.status === "running");
+  const doneCount = stages.filter((s) => s.status === "completed").length;
   return (
-    <Badge variant="outline" className={`${className} gap-1.5 text-xs`}>
-      <Icon className={`h-3 w-3 ${status === "running" ? "animate-spin" : ""}`} />
-      {label}
-    </Badge>
-  );
-}
-
-export function AgentTimeline() {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.6, delay: 1 }}
-      className="mt-8"
-    >
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        {timelineSteps.map((step, index) => (
-          <div key={step.id} className="flex items-center gap-3">
-            <div className="flex flex-col items-center gap-2">
+    <div className="rounded-2xl border border-white/80 bg-white p-6 shadow-card">
+      <div className="mb-3 flex items-center justify-between">
+        <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
+          進行状況 · Progress
+        </p>
+        <span className="text-xs text-ink/50">
+          {doneCount} / {stages.length} 完了
+        </span>
+      </div>
+      <div className="flex items-center gap-2">
+        {stages.map((s) => {
+          const done = s.status === "completed";
+          const running = s.status === "running";
+          return (
+            <div key={s.id} className="flex flex-1 flex-col items-center gap-1.5">
               <div
-                className={`flex h-10 w-10 items-center justify-center rounded-full border-2 ${
-                  step.status === "completed"
-                    ? "border-green-500 bg-green-50"
-                    : step.status === "running"
-                    ? "border-primary bg-primary/10"
-                    : "border-border bg-muted"
+                className={`h-1.5 w-full rounded-full ${
+                  done
+                    ? "bg-emerald-500"
+                    : running
+                    ? "bg-crimson"
+                    : "bg-black/[0.08]"
                 }`}
-              >
-                {step.status === "completed" ? (
-                  <CheckCircle className="h-5 w-5 text-green-600" />
-                ) : step.status === "running" ? (
-                  <Loader2 className="h-5 w-5 animate-spin text-primary" />
-                ) : (
-                  <Clock className="h-5 w-5 text-muted-foreground" />
-                )}
-              </div>
-              <span className="text-center text-xs font-medium text-foreground">
-                {step.label}
+              />
+              <span className="text-center text-[10px] leading-tight text-ink/50">
+                {s.nameEn}
               </span>
             </div>
-            {index < timelineSteps.length - 1 && (
-              <div className="hidden h-px w-12 bg-border lg:block" />
-            )}
-          </div>
-        ))}
+          );
+        })}
       </div>
-    </motion.div>
+      {currentIndex >= 0 && (
+        <p className="mt-3 font-jp text-xs text-ink/60">
+          現在のステージ：{stages[currentIndex].nameJp}
+        </p>
+      )}
+    </div>
   );
 }

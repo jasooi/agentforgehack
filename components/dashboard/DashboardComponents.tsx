@@ -1,140 +1,170 @@
 "use client";
 
+import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import {
-  Building,
-  Clock,
-  MapPin,
-  ExternalLink,
-  Edit,
-  Plus,
-  ChevronRight,
+  AlertTriangleIcon,
+  CheckCircle2Icon,
+  ClockIcon,
+  ExternalLinkIcon,
+  MapPinIcon,
+  PencilIcon,
 } from "lucide-react";
-import { businessProfile, recentCampaigns, activityTimeline } from "@/lib/mock/data";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  BUSINESS_PROFILE,
+  CAMPAIGN_TARGETS,
+  TRUSTED_FACTS,
+} from "@/lib/mock/data";
+import type { ActivityEntry, CampaignSummary } from "@/lib/types";
 
 export function BusinessProfileCard() {
+  const p = BUSINESS_PROFILE;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-    >
-      <Card className="border-border bg-card">
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="text-lg font-semibold">Business Profile</CardTitle>
-          <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground">
-            <Edit className="h-4 w-4" />
-            Edit
-          </Button>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div>
-            <h3 className="text-xl font-bold text-foreground">
-              {businessProfile.name}
-            </h3>
-            <p className="text-sm text-muted-foreground">{businessProfile.nameJp}</p>
+    <Card className="p-6 shadow-card">
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <h3 className="font-jp text-xl font-bold text-ink">{p.name}</h3>
+            {p.fictional && (
+              <Badge className="border-amber-200 bg-amber-50 text-amber-700">
+                <AlertTriangleIcon className="h-3 w-3" /> デモ用の架空店舗
+              </Badge>
+            )}
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Building className="h-4 w-4" />
-              <span>{businessProfile.category}</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Clock className="h-4 w-4" />
-              <span>{businessProfile.hours}</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="h-4 w-4" />
-              <span>{businessProfile.location}</span>
-            </div>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <ExternalLink className="h-4 w-4" />
-              <span className="truncate">Booking URL</span>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  );
-}
-
-export function CampaignCard({ campaign }: { campaign: (typeof recentCampaigns)[0] }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-    >
-      <Card className="border-border bg-card transition-shadow hover:shadow-md">
-        <CardContent className="flex items-center justify-between p-5">
-          <div className="flex items-center gap-4">
-            <div className="rounded-xl bg-primary/10 p-3">
-              <ExternalLink className="h-5 w-5 text-primary" />
-            </div>
-            <div>
-              <h4 className="font-semibold text-foreground">{campaign.target}</h4>
-              <p className="text-xs text-muted-foreground">{campaign.date}</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Badge
-              variant={campaign.status === "Completed" ? "default" : "secondary"}
-              className={
-                campaign.status === "Completed"
-                  ? "bg-primary text-primary-foreground"
-                  : ""
-              }
-            >
-              {campaign.status}
-            </Badge>
-            <Button variant="ghost" size="sm" className="gap-1 text-muted-foreground">
-              Open
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
-  );
-}
-
-export function ActivityTimeline() {
-  return (
-    <Card className="border-border bg-card">
-      <CardHeader>
-        <CardTitle className="text-lg font-semibold">Activity</CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="space-y-4">
-          {activityTimeline.map((item, index) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
-              className="flex gap-3"
-            >
-              <div className="relative flex flex-col items-center">
-                <div className="h-2.5 w-2.5 rounded-full bg-primary" />
-                {index < activityTimeline.length - 1 && (
-                  <div className="mt-1 h-full w-px bg-border" />
-                )}
-              </div>
-              <div className="pb-4">
-                <p className="text-sm font-medium text-foreground">{item.action}</p>
-                {item.target && (
-                  <p className="text-xs text-muted-foreground">{item.target}</p>
-                )}
-                <p className="mt-1 text-xs text-muted-foreground">{item.time}</p>
-              </div>
-            </motion.div>
-          ))}
+          <p className="mt-0.5 text-xs font-medium uppercase tracking-widest text-ink/40">
+            {p.nameEn} · {p.categoryEn}
+          </p>
         </div>
-      </CardContent>
+        <Button variant="outline" size="sm" className="shrink-0">
+          <PencilIcon className="h-3.5 w-3.5" />
+          編集
+        </Button>
+      </div>
+
+      <p className="mt-4 text-sm leading-relaxed text-ink/70">
+        {p.descriptionJp}
+      </p>
+
+      <div className="mt-4 flex items-center gap-1.5 text-sm text-ink/60">
+        <MapPinIcon className="h-4 w-4 text-crimson" />
+        {p.location}
+      </div>
+
+      <div className="mt-5 border-t border-black/[0.06] pt-4">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/40">
+          信頼できる事実 · Trusted Facts
+        </p>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+          {TRUSTED_FACTS.map((f) => (
+            <div key={f.label}>
+              <dt className="text-[11px] uppercase tracking-wider text-ink/40">
+                {f.labelJp}
+              </dt>
+              <dd className="mt-0.5 font-jp text-sm text-ink">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <a
+        href={BUSINESS_PROFILE.bookingUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-crimson hover:underline"
+      >
+        <ExternalLinkIcon className="h-3.5 w-3.5" />
+        予約URL
+      </a>
+    </Card>
+  );
+}
+
+const STATUS_META: Record<
+  CampaignSummary["status"],
+  { tone: string; jp: string; icon: React.ElementType }
+> = {
+  completed: {
+    tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    jp: "生成完了",
+    icon: CheckCircle2Icon,
+  },
+  incomplete: {
+    tone: "bg-amber-50 text-amber-700 border-amber-200",
+    jp: "調査未完了",
+    icon: AlertTriangleIcon,
+  },
+  draft: {
+    tone: "bg-black/[0.04] text-ink/70 border-black/[0.06]",
+    jp: "下書き",
+    icon: ClockIcon,
+  },
+};
+
+export function CampaignCard({
+  campaign,
+}: { campaign: CampaignSummary }) {
+  const meta = STATUS_META[campaign.status];
+  const target = CAMPAIGN_TARGETS.find((t) => t.key === campaign.target)!;
+  const Icon = meta.icon;
+  return (
+    <Link href="/campaign/review">
+      <Card className="flex items-center gap-4 p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift">
+        <span
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-bold text-white"
+          style={{ backgroundColor: target.accent }}
+        >
+          {target.platform.slice(0, 2)}
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-jp text-sm font-semibold text-ink">
+            {campaign.titleJp}
+          </p>
+          <p className="text-xs text-ink/50">
+            {target.marketJp} → {target.platform} · {campaign.evidenceCount}{" "}
+            件の証拠
+          </p>
+        </div>
+        <div className="flex flex-col items-end gap-1.5">
+          <Badge className={meta.tone}>
+            <Icon className="h-3 w-3" />
+            {meta.jp}
+          </Badge>
+          <span className="text-xs text-ink/40">{campaign.date}</span>
+        </div>
+      </Card>
+    </Link>
+  );
+}
+
+export function ActivityTimeline({
+  entries,
+}: { entries: ActivityEntry[] }) {
+  return (
+    <Card className="p-6 shadow-card">
+      <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-ink/40">
+        アクティビティ · Activity
+      </p>
+      <ol className="relative space-y-5 border-l border-black/[0.08] pl-5">
+        {entries.map((e, i) => (
+          <motion.li
+            key={e.id}
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: i * 0.08 }}
+            className="relative"
+          >
+            <span className="absolute -left-[26px] top-1 flex h-3 w-3 items-center justify-center rounded-full border-2 border-white bg-crimson shadow-[0_0_0_3px_rgba(250,93,0,0.12)]" />
+            <p className="font-jp text-sm text-ink">{e.titleJp}</p>
+            <p className="mt-0.5 text-xs text-ink/40">
+              {e.stage} · {e.time}
+            </p>
+          </motion.li>
+        ))}
+      </ol>
     </Card>
   );
 }
