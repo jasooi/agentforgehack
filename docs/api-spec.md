@@ -58,6 +58,48 @@ Content-Type: application/json
 
 ---
 
+## 3. Real-Time Streaming (SSE) Events
+
+By default, `POST /api/localize` streams real-time status updates via **Server-Sent Events (`text/event-stream`)** as the agent swarm progresses.
+
+### Event Format (`data: <json>`)
+
+#### Step Progress Event (`type: "step"`)
+Emitted as each agent starts, runs tools, or finishes a phase:
+```json
+data: {
+  "type": "step",
+  "phase": "research" | "localize" | "guardian",
+  "agent": "Agent 1: Research Agent (Qwen)",
+  "status": "start" | "tool_call" | "done",
+  "message": "Searching live market: \"Kyoto pottery class Instagram Singapore\"",
+  "attempt": 1
+}
+```
+
+#### Final Result Event (`type: "result"`)
+Emitted once all 3 agents successfully complete and fact-check:
+```json
+data: {
+  "type": "result",
+  "ok": true,
+  "pack": { ...CampaignPack }
+}
+```
+
+#### Error Event (`type: "error"`)
+```json
+data: {
+  "type": "error",
+  "ok": false,
+  "error": "Error description message"
+}
+```
+
+> **Note:** If a client specifies `Accept: application/json` header, the endpoint returns standard synchronous JSON instead of SSE streaming.
+
+---
+
 ## 3. Response Schema & Examples
 
 ### Success Response (`200 OK`)

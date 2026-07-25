@@ -33,14 +33,39 @@ export async function buildCampaignPack(input: BuildInput) {
   ];
 
   // 1) Agentic research loop -> Evidence Report
-  input.onStep?.({ phase: "research", status: "start", target: input.target });
+  input.onStep?.({
+    agent: "Agent 1: Research Agent (Qwen)",
+    phase: "research",
+    status: "start",
+    message: `Initiating market research for target: ${input.target}...`,
+  });
+
   let evidenceReport;
   try {
-    evidenceReport = await runResearch(input.target, businessSummary, input.onStep);
+    evidenceReport = await runResearch(input.target, businessSummary, (e) => {
+      if (e.type === "tool_call") {
+        input.onStep?.({
+          agent: "Agent 1: Research Agent (Qwen)",
+          phase: "research",
+          status: "tool_call",
+          message:
+            e.name === "market_search"
+              ? `Searching live market: "${e.args?.query || ""}"`
+              : `Fetching reference source: ${e.args?.url || ""}`,
+          detail: e,
+        });
+      }
+    });
   } catch (err: any) {
     throw new Error(`[Phase 1: Research Failed] ${err.message}`);
   }
-  input.onStep?.({ phase: "research", status: "done", signals: evidenceReport.signals.length });
+
+  input.onStep?.({
+    agent: "Agent 1: Research Agent (Qwen)",
+    phase: "research",
+    status: "done",
+    message: `Market research complete. Discovered ${evidenceReport.signals.length} market signals.`,
+  });
 
   // 2 + 3) Localize, then gate on grounding; re-localize with feedback if needed.
   let guardianFeedback: string[] | undefined;
@@ -48,7 +73,16 @@ export async function buildCampaignPack(input: BuildInput) {
   let verdict = { passed: false, issues: [] as string[] };
 
   for (let attempt = 1; attempt <= 2; attempt++) {
-    input.onStep?.({ phase: "localize", attempt });
+    input.onStep?.({
+      agent: "Agent 2: Localizer Agent (Qwen)",
+      phase: "localize",
+      status: "start",
+      attempt,
+      message: `Localizing copy & visual spec for ${input.target}${
+        attempt > 1 ? ` (Re-writing attempt ${attempt} with Guardian feedback)` : ""
+      }...`,
+    });
+
     try {
       localized = await runLocalize({
         target: input.target,
@@ -63,7 +97,14 @@ export async function buildCampaignPack(input: BuildInput) {
       throw new Error(`[Phase 2: Localize Failed (Attempt ${attempt})] ${err.message}`);
     }
 
-    input.onStep?.({ phase: "guardian", attempt });
+    input.onStep?.({
+      agent: "Agent 3: Guardian Auditor (GMI / Llama)",
+      phase: "guardian",
+      status: "start",
+      attempt,
+      message: `Auditing draft copy against ${trustedFacts.length} Trusted Facts...`,
+    });
+
     try {
       verdict = await runGuardian({
         trustedFacts,
@@ -73,7 +114,18 @@ export async function buildCampaignPack(input: BuildInput) {
     } catch (err: any) {
       throw new Error(`[Phase 3: Guardian Audit Failed (Attempt ${attempt})] ${err.message}`);
     }
-    input.onStep?.({ phase: "guardian", attempt, passed: verdict.passed, issues: verdict.issues.length });
+
+    input.onStep?.({
+      agent: "Agent 3: Guardian Auditor (GMI / Llama)",
+      phase: "guardian",
+      status: "done",
+      attempt,
+      passed: verdict.passed,
+      issuesCount: verdict.issues.length,
+      message: verdict.passed
+        ? `Fact check PASSED: No factual hallucinations detected.`
+        : `Fact check FLAGGED ${verdict.issues.length} issue(s). Sending feedback back to Localizer...`,
+    });
 
     if (verdict.passed) break;
     guardianFeedback = verdict.issues;
