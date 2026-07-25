@@ -40,7 +40,7 @@ The app includes a clearly fictional, prefilled Kyoto craft-workshop profile, co
 2. Preserve business truth and brand personality while adapting information structure and platform style.
 3. Make unfamiliar-language output reviewable by a Japanese-speaking operator.
 4. Produce useful copy and visual assets in one predictable demo flow.
-5. demonstrate code-level use of AI&, Daytona, Tavily, a RedNote MCP server, and Nosana.
+5. Demonstrate code-level use of AI&, Daytona, Tavily, a RedNote MCP server, and Nosana.
 6. Align visibly with Japan inbound tourism and the needs of small Japanese businesses.
 
 ## §5. MVP targets and user journey
@@ -295,4 +295,3 @@ A compact sponsor/pipeline transparency panel is desirable but not required for 
 The end-to-end demo passes when a user can open the public Nosana URL, confirm the fictional profile, select either target, submit the seeded Japanese post and image, observe the five live stages, receive at least three live evidence items, review a grounded Campaign Pack, and download a ZIP containing valid copy, evidence, JSON, and three non-empty PNGs within the stated timeout.
 
 The demo fails if it uses canned evidence while claiming it is live, fabricates or loses source attribution, produces an unsupported business claim, exposes a secret, cannot export the assets, or requires a direct-publishing integration.
-
