@@ -66,18 +66,22 @@ export default function CampaignProcessingPage() {
 
     const rawInput = sessionStorage.getItem("campaign_input");
     if (!rawInput) {
-      // Fallback sample payload if navigated directly
       startStream({
         target: "china-rednote",
         business: {
-          name: "Sakura Ai Workshop",
-          category: "Traditional Craft · Indigo Dyeing",
-          location: "Higashiyama, Kyoto",
-          hours: "10:00 - 17:00",
-          trustedFacts: ["90-minute hand-building experience", "4,500 yen per person"],
+          name: "KANA HATTORI",
+          category: "英語 全国通訳案内士 · 茶道 裏千家 準教授",
+          location: "大阪 / 京都",
+          hours: "完全予約制",
+          trustedFacts: [
+            "海外富裕層VIPの心を掴む、本質的な日本文化の教養とおもてなし",
+            "2009年〜世界の富裕層VIPをおもてなし",
+            "練り切り「花火」など季節の和菓子と外国人向け茶道手ほどき",
+          ],
         },
-        sourceCopyJa: "京都・東山の町家で、本藍染めを体験しませんか。所要時間 約90分／料金 ¥6,500",
-        bookingUrl: "https://sakura-ai-kyoto.example.jp/book",
+        sourceCopyJa:
+          "外国人向け茶道体験と和菓子作り体験を学ぶためにはるばる香川から大阪までお越しくださった茶道動画講座受講生様。パワフル！本日和菓子作り体験をしていただいたのは練り切り「花火」。夜空でパッと開く花火に見えるように夜空のようなガラスのお皿にのせました🌌",
+        bookingUrl: "https://mindfulnessjourneys-japan.com/japanologyvideo",
       });
       return;
     }
@@ -93,18 +97,18 @@ export default function CampaignProcessingPage() {
   async function startStream(payload: any) {
     setError(null);
 
-    // Initial stage update based on whether image is present
+    const hasImages = Boolean(payload.imageUrl || (payload.imageUrls && payload.imageUrls.length > 0));
+
+    // Initial stage update
     setStages((prev) =>
       prev.map((s) => {
         if (s.id === "s0") {
-          return payload.imageUrl
+          return hasImages
             ? { ...s, status: "running", logs: ["Qwen-VL ビジョン解析エンジンを初期化中..."] }
             : { ...s, status: "completed", logs: ["画像なし：ビジョン解析をスキップ"] };
         }
         if (s.id === "s1") {
-          return !payload.imageUrl
-            ? { ...s, status: "running", logs: ["ビジネス基本事実とソース投稿を読み込み中..."] }
-            : s;
+          return { ...s, status: "running", logs: ["ビジネス基本事実とソース投稿を読み込み中..."] };
         }
         return s;
       })
@@ -182,6 +186,13 @@ export default function CampaignProcessingPage() {
     setStages((prev) =>
       prev.map((s) => {
         if (phase === "vision" && s.id === "s0") {
+          return {
+            ...s,
+            status: data.status === "done" ? "completed" : "running",
+            logs: [...s.logs, msg],
+          };
+        }
+        if (phase === "facts" && s.id === "s1") {
           return {
             ...s,
             status: data.status === "done" ? "completed" : "running",

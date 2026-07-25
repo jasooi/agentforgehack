@@ -289,3 +289,35 @@ export interface LocalizeApiResponse {
 4. **Fact-Checking Badge (`pack.groundingVerdict`):**
    * If `passed === true`, display a **"Fact-Checked & Grounded"** badge.
    * If `passed === false`, display warnings listed in `issues`.
+
+---
+
+## 6. Image Generation Endpoint (`POST /api/generate-image`)
+
+Use this endpoint to generate a new AI promotional poster image based on `pack.visuals[0]` after loading campaign pack results.
+
+### Endpoint Request
+```http
+POST /api/generate-image
+Content-Type: application/json
+```
+
+### Request Body
+```json
+{
+  "headline": "Create Your Own Pottery Masterpiece",
+  "subhead": "90-Minute Hand-Building Experience in Higashiyama, Kyoto",
+  "focusHint": "A hands-on workshop where you can craft a unique piece of Kiyomizu-yaki pottery.",
+  "aspectRatio": "1:1",
+  "target": "singapore-instagram"
+}
+```
+
+### Success Response (`200 OK`)
+```json
+{
+  "ok": true,
+  "imageUrl": "https://..."
+}
+```
+

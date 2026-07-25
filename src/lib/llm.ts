@@ -29,7 +29,7 @@ const registry: Record<Provider, ProviderConfig> = {
   "qwen-vl": {
     baseURL: process.env.QWEN_BASE_URL ?? "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
     apiKeyEnv: "DASHSCOPE_API_KEY",
-    model: process.env.QWEN_VL_MODEL ?? "qwen3-vl-plus",
+    model: process.env.QWEN_VL_MODEL ?? "qwen-vl-max",
   },
   gmi: {
     baseURL: process.env.GMI_BASE_URL ?? "https://api.gmi-serving.com/v1",

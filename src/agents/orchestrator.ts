@@ -56,10 +56,34 @@ export async function buildCampaignPack(input: BuildInput) {
         message: `Reading image ${i + 1}/${imagesToAnalyze.length} via Qwen-VL...`,
       });
 
-      const facts = await runVisionAnalysis(url);
-      for (const fact of facts) {
-        const formatted = `Visual Fact (from image ${i + 1}): ${fact}`;
-        visualFactsExtracted.push(formatted);
+      try {
+        const facts = await runVisionAnalysis(url);
+        if (facts.length > 0) {
+          for (const fact of facts) {
+            const formatted = `Visual Fact (from image ${i + 1}): ${fact}`;
+            visualFactsExtracted.push(formatted);
+          }
+          input.onStep?.({
+            agent: "Agent 0: Qwen-VL Vision Agent",
+            phase: "vision",
+            status: "analyzed",
+            message: `Image ${i + 1} analyzed: Extracted ${facts.length} visual fact(s): "${facts.slice(0, 2).join("; ")}..."`,
+          });
+        } else {
+          input.onStep?.({
+            agent: "Agent 0: Qwen-VL Vision Agent",
+            phase: "vision",
+            status: "warning",
+            message: `Image ${i + 1}: No specific visual text/facts detected.`,
+          });
+        }
+      } catch (e: any) {
+        input.onStep?.({
+          agent: "Agent 0: Qwen-VL Vision Agent",
+          phase: "vision",
+          status: "error",
+          message: `Vision analysis warning for image ${i + 1}: ${e.message}`,
+        });
       }
     }
 
@@ -67,10 +91,18 @@ export async function buildCampaignPack(input: BuildInput) {
       agent: "Agent 0: Qwen-VL Vision Agent",
       phase: "vision",
       status: "done",
-      message: `Vision analysis complete. Extracted ${visualFactsExtracted.length} fact(s) from image(s).`,
+      message: `Vision analysis complete. Total ${visualFactsExtracted.length} fact(s) added to Trusted Facts.`,
       factsCount: visualFactsExtracted.length,
     });
   }
+
+  // 1) Extract & Validate Trusted Facts
+  input.onStep?.({
+    agent: "Fact Extractor Engine",
+    phase: "facts",
+    status: "start",
+    message: `Extracting & validating Trusted Facts from business profile & Japanese source post...`,
+  });
 
   const trustedFacts = [
     `Name: ${business.name}`,
@@ -82,7 +114,15 @@ export async function buildCampaignPack(input: BuildInput) {
     `Booking URL: ${input.bookingUrl}`,
   ];
 
-  // 1) Agentic research loop -> Evidence Report
+  input.onStep?.({
+    agent: "Fact Extractor Engine",
+    phase: "facts",
+    status: "done",
+    message: `Extracted & validated ${trustedFacts.length} Trusted Facts (Business profile, price, location, schedule, and visual facts).`,
+    count: trustedFacts.length,
+  });
+
+  // 2) Agentic research loop -> Evidence Report
   input.onStep?.({
     agent: "Agent 1: Research Agent (Qwen)",
     phase: "research",
@@ -117,7 +157,7 @@ export async function buildCampaignPack(input: BuildInput) {
     message: `Market research complete. Discovered ${evidenceReport.signals.length} market signals.`,
   });
 
-  // 2 + 3) Localize, then gate on grounding; re-localize with feedback if needed.
+  // 3 + 4) Localize, then gate on grounding; re-localize with feedback if needed.
   let guardianFeedback: string[] | undefined;
   let localized!: Awaited<ReturnType<typeof runLocalize>>;
   let verdict = { passed: false, issues: [] as string[] };

@@ -1,166 +1,115 @@
-# Visitor Campaign Localization
+# Visitor Campaign Localization Swarm 🚀
 
-An agent that turns a Kyoto craft business's trusted Japanese post into a
-market-native RedNote or Instagram **Campaign Pack** — localized copy + a
-platform visual + a market rationale + an evidence report — **without ever
-distorting a single business fact.**
+An autonomous multi-agent swarm that transforms Japanese craft & cultural experience posts into market-native **RedNote (小红书)** or **Instagram** campaign packages — featuring localized copywriting, Qwen-VL multi-image vision analysis, grounded fact-auditing, live web market research, and high-resolution AI poster generation.
 
 ---
 
-## The pitch
+## 🌟 Key Features
 
-**One-liner (for judges):**
-> A Kyoto craft workshop has a beautiful Japanese post but can't reach Chinese
-> or Singaporean travelers. Our agent researches — live — what actually makes
-> *that* audience save a post on *that* platform, then rewrites the business's
-> own post to match, and a second agent guarantees it never invents a price,
-> a claim, or a fake "500-year tradition." You get publish-ready RedNote and
-> Instagram packs with the evidence behind every choice.
+1. **📸 Multi-Image Vision Analysis (Qwen-VL):**
+   * Automatically ingests uploaded photos or web image URLs.
+   * Extracts visual facts (e.g. seasonal Nerikiri Japanese sweets, tea ceremony utensils, traditional attire, hands-on craft details) and appends them to `trustedFacts` to ground AI copy and poster generation.
 
-**Why it's an agent, not a translator (say this out loud):**
-Three things a chatbot can't do, and we do:
-1. **It researches the live market.** It doesn't translate words — it searches
-   what's trending for that audience/platform *right now*, judges whether the
-   results are good enough, and re-searches when they're thin. That decide →
-   act → observe loop is the agent.
-2. **It's grounded.** A separate auditor agent (on a different model) checks
-   every claim against the business's Trusted Facts and sends it back to be
-   rewritten if anything drifts. That's the trust unlock a real business needs.
-3. **It shows its work.** The Evidence Report means the owner sees *why* the
-   agent said "lead with the hands-on hook for RedNote."
+2. **🔍 Live Market Research & Signals (Tavily Search):**
+   * Autonomous research loop that queries live social trends for target platforms (RedNote Chinese travelers, Singaporean Instagram users).
+   * Generates verifiable **Market Signals & Evidence Reports**.
 
-**Team-formation pitch (3 sentences, for 11:30):**
-> "I'm building an agent that localizes a Kyoto business's promo post into
-> market-native RedNote and Instagram campaigns — but the twist is it does live
-> market research per audience and a second agent fact-checks it against the
-> business's real data so it never hallucinates a price or a claim. It's a real
-> agent swarm — research loop + localizer + grounding auditor — on Qwen, GMI,
-> Daytona. I've got the agent backend scaffolded; I need a frontend dev and
-> someone on visuals."
+3. **🛡️ Fact-Grounded Auditor (Guardian Agent):**
+   * Independent auditor checks every claim, price, or historical detail against the business's `trustedFacts` (combining text inputs + Qwen-VL extracted visual facts).
+   * Automatically flags and triggers re-localization if any hallucination occurs.
 
-**Why it wins on the rubric:**
-- **Theme** — food/craft/fashion tourism in Kyoto, dead center of the theme.
-- **Innovation** — "live market research + grounded, auditable localization"
-  is not a thing generic translators do.
-- **Real problem** — inbound businesses genuinely can't produce per-market
-  social content, and fear AI making things up. We solve both.
-- **Sponsors** — Qwen (reasoning + VL), GMI (independent auditor), Daytona
-  (sandboxed code), optionally ai& ("stays in Japan") + Nosana. Honest, code-level.
+4. **🎨 High-Res AI Promotional Poster Generator:**
+   * Automatically or manually generates commercial marketing posters powered by Wanx / DALL-E image generation based on localized visual specs.
+
+5. **⚡ Live Agent Swarm Stream (SSE):**
+   * Real-time Server-Sent Events stream showing every agent step (`[Vision]`, `[Research]`, `[Localize]`, `[Guardian]`) live in the UI.
 
 ---
 
-## Architecture (the agent swarm)
+## 🏗️ Architecture
 
 ```
-  Business Profile + Source Post + Campaign Details + Campaign Target
-                              │
-                              ▼
+  Business Profile + Source Post + Source Images + Target Channel
+                               │
+                               ▼
         ┌─────────────────────────────────────────┐
-        │  AGENT 1: Research   (Qwen reasoning)     │  ← tools: market_search, fetch_url
-        │  loop: search → judge → re-search →       │     the real agentic loop
-        │  derive Market Signals + Evidence Report  │
+        │  AGENT 1: Vision (Qwen-VL)               │  ← Analyzes image uploads/URLs,
+        │  Extracts visual facts → trustedFacts   │     extracts verified visual details
         └─────────────────────────────────────────┘
-                              │  signals + evidence
-                              ▼
+                               │
+                               ▼
         ┌─────────────────────────────────────────┐
-        │  AGENT 2: Localize   (Qwen)               │  ← grounded to Trusted Facts only
-        │  → LocalizedCopy + CampaignVisual spec    │
+        │  AGENT 2: Research (Qwen Reasoning)     │  ← Live Tavily web search,
+        │  Derives Market Signals & Evidence      │     discovers current platform trends
         └─────────────────────────────────────────┘
-                              │  draft
-                              ▼
+                               │
+                               ▼
         ┌─────────────────────────────────────────┐
-        │  AGENT 3: Guardian   (GMI — diff model)   │  ← independent grounding audit
-        │  passed? ─ no ─► send issues back to #2 ──┘     (2nd agentic loop)
-        │  yes ▼
+        │  AGENT 3: Localizer (Qwen)               │  ← Drafts market-native caption, CTA,
+        │  Grounded strictly to trustedFacts      │     hashtags, & visual poster spec
         └─────────────────────────────────────────┘
-                              ▼
-                        Campaign Pack
-     (copy + visual spec + rationale + evidence report + grounding verdict)
+                               │
+                               ▼
+        ┌─────────────────────────────────────────┐
+        │  AGENT 4: Guardian (Independent Auditor)│  ← Fact-checks draft against text +
+        │  Grounding check → Pass / Reject        │     visual facts. Triggers rewrite if drift
+        └─────────────────────────────────────────┘
+                               │
+                               ▼
+        ┌─────────────────────────────────────────┐
+        │  AI Poster Generator (Wanx / DALL-E)    │  ← Synthesizes localized campaign
+        │  /api/generate-image                    │     promotional poster image
+        └─────────────────────────────────────────┘
 ```
 
-Everything lives in `src/`. `src/lib/agent-loop.ts` (~90 lines) is the entire
-"framework" — no ADK, no LangChain. Cap iterations, dispatch tools, done.
+---
+
+## 🛠️ Tech Stack & Integrations
+
+* **Framework:** Next.js 15 (App Router), React, TypeScript
+* **Models & APIs:**
+  * **Qwen-VL (`qwen-vl-max`):** Multi-image vision understanding
+  * **Qwen Reasoning (`qwen-max` / `qwen-plus`):** Research & localization agents
+  * **GMI Provider:** Independent auditor model for Guardian agent
+  * **Wanx / DALL-E:** Commercial AI image generation
+  * **Tavily:** Real-time web search for market signals
+* **Styling:** Vanilla CSS with custom glassmorphism, glowing hero cards, and reactive toast notifications.
 
 ---
 
-## What YOU build (agents) vs. FE
+## 🚀 Quick Start
 
-| You (agents / backend)                          | FE teammate                                  |
-| ----------------------------------------------- | -------------------------------------------- |
-| `src/lib/*`, `src/agents/*`                     | onboarding form (Business Profile)           |
-| `POST /api/localize` (already stubbed)          | upload Source Post + pick Campaign Target    |
-| streaming step events (optional, big demo win)  | render Campaign Pack + Evidence Report        |
-| Guardian pass/fail loop                         | render Campaign Visual (text/layout over the real image, per aspect ratio) |
-
-**The visual, pragmatically:** the *agent* outputs a visual **spec** (headline,
-subhead, focusHint, aspect ratio) — it never generates or invents image
-pixels. FE renders that spec as text/layout over the **real** source image
-(canvas / Satori / `sharp`). Optionally Qwen-VL reads the source image to fill
-`focusHint`, and optionally Daytona runs the compositing code (`src/lib/sandbox.ts`).
-This keeps your side deterministic and demo-safe.
-
----
-
-## Build plan (agent side, ~3.5h window)
-
-**Phase 0 — running skeleton (first 30 min)**
-- `npm install`, copy `.env.example` → `.env`, drop in the Qwen key.
-- `npm run agent:smoke` → you get a full Campaign Pack out of the terminal
-  using mock search. **Green pipeline before anything else.** This is your
-  safety net; from here everything is an upgrade, not a prerequisite.
-
-**Phase 1 — make the research loop real (next ~60 min)**
-- Wire `TAVILY_API_KEY` (or any web search) in `src/lib/tools.ts`.
-- Tune the research system prompt so RedNote queries go out in Chinese and it
-  actually re-searches on thin results — watch the `[step]` logs and confirm
-  you see ≥2 searches with a changed query. That visible loop *is* the demo.
-
-**Phase 2 — grounding that visibly catches lies (next ~45 min)**
-- Feed the localizer a Trusted Fact set, then manually add a fake fact to your
-  test copy and confirm the Guardian catches it and the re-localize fixes it.
-- This is your "wow, it won't hallucinate" moment. Make it reproducible.
-
-**Phase 3 — second target + polish (next ~45 min)**
-- Run `singapore-instagram` end to end; confirm different signals → different copy.
-- Add the Qwen-VL `focusHint` read if time (nice, not required).
-- Add Daytona sandbox compositing if time (nice, not required).
-
-**Phase 4 — freeze + demo prep (last ~30 min)**
-- Pick ONE business, ONE image, and the exact two targets you'll show live.
-- Script the run. Cap tool iterations low. Pre-run once so nothing is cold.
-- If live search is flaky on stage, flip back to mock — the pack still lands.
-
-**Golden rule:** you already have a working pipeline after Phase 0. Never break
-it for a feature. Each phase is independently shippable.
-
----
-
-## Sponsor map (all code-level, all honest)
-
-| Sponsor  | Where it's used                                          | File                       |
-| -------- | -------------------------------------------------------- | -------------------------- |
-| Qwen     | research reasoning + localization (+ VL reads the image) | `llm.ts`, all agents       |
-| GMI      | the guardian runs on a *different* model → independence  | `guardian-agent.ts`        |
-| Daytona  | agent-authored compositing code runs in a sandbox        | `sandbox.ts`               |
-| ai&      | swap in as "runs in Japan" inference for JP-side data     | `llm.ts` (aiand provider)  |
-| Nosana   | (optional) host a local model for one agent              | add as another provider    |
-
-You don't need all six. Qwen + GMI + Daytona is three real, code-level
-integrations with almost no extra work — add ai& for four.
-
----
-
-## Run it
+### 1. Installation
 
 ```bash
 npm install
-cp .env.example .env      # add DASHSCOPE_API_KEY at minimum
-npm run agent:smoke       # full pipeline in the terminal (mock search OK)
-npm run dev               # Next.js; FE hits POST /api/localize
 ```
 
-### Live "watch it think" demo (optional, high impact)
-Make a streaming variant of the route: pass an `onStep` that writes each event
-to a `ReadableStream` (SSE), and have FE render the steps as they arrive —
-searches firing, the guardian catching an issue, the re-localize. The `onStep`
-hook is already threaded through every agent for exactly this.
+### 2. Environment Setup
+
+Create `.env` based on `.env.example`:
+
+```env
+DASHSCOPE_API_KEY=your_dashscope_key
+TAVILY_API_KEY=your_tavily_key
+```
+
+### 3. Run Development Server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## 🖥️ UI Workflow
+
+1. **Enter Business Profile & Input Text:** Set business name, category, location, and trusted facts.
+2. **Upload Visuals:** Upload multiple image files or paste image URLs.
+3. **Run Agent Swarm:** Click **🚀 Generate Campaign Pack** to watch live SSE agent streaming.
+4. **View Launchpad Deliverables:**
+   * **📱 Localized Copy:** Copy title, caption, CTA, and hashtags with 1 click.
+   * **🎨 AI Campaign Poster:** View source image analysis alongside the generated high-resolution AI poster, with a manual **`🎨 Generate / Refresh AI Campaign Poster`** CTA button.
+   * **📊 Swarm Rationale:** Inspect live market evidence and auditor verdicts.

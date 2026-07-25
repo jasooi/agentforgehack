@@ -11,24 +11,28 @@ interface StepEvent {
   passed?: boolean;
 }
 
+interface UploadedImage {
+  url: string;
+  name: string;
+}
+
 export default function HomePage() {
   const [target, setTarget] = useState<"china-rednote" | "singapore-instagram">("china-rednote");
-  const [businessName, setBusinessName] = useState("Kotani Kiln");
-  const [category, setCategory] = useState("Kiyomizu-yaki pottery workshop");
-  const [location, setLocation] = useState("Higashiyama, Kyoto");
-  const [hours, setHours] = useState("10:00-17:00, closed Wednesdays");
+  const [businessName, setBusinessName] = useState("KANA HATTORI (服部 佳奈)");
+  const [category, setCategory] = useState("英語 全国通訳案内士 · 茶道 裏千家 準教授");
+  const [location, setLocation] = useState("大阪 / 京都");
+  const [hours, setHours] = useState("完全予約制");
   const [trustedFacts, setTrustedFacts] = useState(
-    "90-minute hand-building experience, no wheel required\nFee 4,500 yen per person, includes firing and domestic shipping\nEnglish-speaking instructor available on weekends",
+    "海外富裕層VIPの心を掴む、本質的な日本文化の教養とおもてなし\n2009年〜世界の富裕層VIPをおもてなし\n講座受講生 延べ1,400名以上、外部講座/研修登壇 50回以上\n茶道/能/狂言/三味線/日舞/和菓子を自ら学び続け、実体験に基づく生きた和の教養\n外国人向け茶道体験と和菓子作り体験（練り切り「花火」など季節の和菓子）",
   );
   const [sourceCopyJa, setSourceCopyJa] = useState(
-    "清水焼の窯元で、手びねり陶芸体験。初心者歓迎、90分で湯のみやお茶碗を作れます。焼き上がりは後日発送します。",
+    "外国人向け茶道体験と和菓子作り体験を学ぶためにはるばる香川から大阪までお越しくださった茶道動画講座受講生様。パワフル！しかも別にこちらは公に募集もしておりませんが熱烈なメッセージをいただいて開催の運びとなりました。本日和菓子作り体験をしていただいたのは練り切り「花火」。夜空でパッと開く花火に見えるように夜空のようなガラスのお皿にのせました🌌",
   );
-  const [bookingUrl, setBookingUrl] = useState("https://example.com/book/kotani");
+  const [bookingUrl, setBookingUrl] = useState("https://mindfulnessjourneys-japan.com/japanologyvideo");
 
-  // Image upload state
-  const [imageMode, setImageMode] = useState<"file" | "url">("file");
-  const [imageUrl, setImageUrl] = useState<string>("");
-  const [fileName, setFileName] = useState<string>("");
+  // Multi-Image upload state
+  const [images, setImages] = useState<UploadedImage[]>([]);
+  const [urlInput, setUrlInput] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [loading, setLoading] = useState(false);
@@ -36,15 +40,54 @@ export default function HomePage() {
   const [steps, setSteps] = useState<StepEvent[]>([]);
   const [pack, setPack] = useState<any>(null);
 
-  // Convert uploaded image file into Base64 data URL
-  function handleFileSelect(file: File) {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setError("Please select an image file (PNG, JPG, WEBP).");
-      return;
+  // Generated AI Image State
+  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
+  const [generatingImage, setGeneratingImage] = useState<boolean>(false);
+  const [imageGenError, setImageGenError] = useState<string | null>(null);
+
+  // Results Tab & Toast State
+  const [activeTab, setActiveTab] = useState<"copy" | "poster" | "intelligence">("copy");
+  const [toastMsg, setToastMsg] = useState<string | null>(null);
+
+  function copyToClipboard(text: string, msg: string) {
+    navigator.clipboard.writeText(text);
+    setToastMsg(msg);
+    setTimeout(() => setToastMsg(null), 3000);
+  }
+
+  async function triggerImageGen(visuals: any[], targetChannel: string) {
+    if (!visuals || visuals.length === 0) return;
+    setGeneratingImage(true);
+    setImageGenError(null);
+    try {
+      const vis = visuals[0];
+      const prompt = `${vis.headline}. ${vis.subhead || ""}. ${vis.focusHint || ""}. High quality commercial marketing poster, target platform ${targetChannel}.`;
+      const res = await fetch("/api/generate-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, aspectRatio: vis.aspectRatio || "1:1" }),
+      });
+      const data = await res.json();
+      if (data.ok && data.imageUrl) {
+        setGeneratedImageUrl(data.imageUrl);
+      } else {
+        setImageGenError(data.error || "Failed to generate image");
+      }
+    } catch (err: any) {
+      setImageGenError(err.message || String(err));
+    } finally {
+      setGeneratingImage(false);
     }
-    setError(null);
-    setFileName(file.name);
+  }
+
+  function handleGenerateCampaignImage() {
+    if (pack?.visuals) {
+      triggerImageGen(pack.visuals, pack.target || target);
+    }
+  }
+
+  function processFile(file: File) {
+    if (!file || !file.type.startsWith("image/")) return;
 
     const reader = new FileReader();
     reader.onerror = () => {
@@ -52,16 +95,11 @@ export default function HomePage() {
     };
     reader.onload = (e) => {
       const result = e.target?.result as string;
-      if (!result) {
-        setError("Selected image file is empty.");
-        return;
-      }
+      if (!result) return;
 
-      // Resize/compress canvas image for fast transmission to Qwen-VL
       const img = new Image();
       img.onerror = () => {
-        // Fallback: use raw data URL if canvas fails
-        setImageUrl(result);
+        setImages((prev) => [...prev, { url: result, name: file.name }]);
       };
       img.onload = () => {
         try {
@@ -85,10 +123,10 @@ export default function HomePage() {
           const ctx = canvas.getContext("2d");
           ctx?.drawImage(img, 0, 0, width, height);
 
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-          setImageUrl(dataUrl);
+          const compressed = canvas.toDataURL("image/jpeg", 0.85);
+          setImages((prev) => [...prev, { url: compressed, name: file.name }]);
         } catch {
-          setImageUrl(result);
+          setImages((prev) => [...prev, { url: result, name: file.name }]);
         }
       };
       img.src = result;
@@ -96,29 +134,38 @@ export default function HomePage() {
     reader.readAsDataURL(file);
   }
 
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
-    if (file) handleFileSelect(file);
+  function handleFilesSelected(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = e.target.files;
+    if (!files) return;
+    Array.from(files).forEach(processFile);
+    if (fileInputRef.current) fileInputRef.current.value = "";
   }
 
   function handleDrop(e: React.DragEvent<HTMLElement>) {
     e.preventDefault();
     e.stopPropagation();
-    const file = e.dataTransfer.files?.[0];
-    if (file) handleFileSelect(file);
+    const files = e.dataTransfer.files;
+    if (files) Array.from(files).forEach(processFile);
   }
+
+
 
   function handleDragOver(e: React.DragEvent<HTMLElement>) {
     e.preventDefault();
     e.stopPropagation();
   }
 
-  function clearImage() {
-    setImageUrl("");
-    setFileName("");
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
+  function addUrlImage() {
+    if (!urlInput.trim()) return;
+    setImages((prev) => [
+      ...prev,
+      { url: urlInput.trim(), name: `Web Image ${prev.length + 1}` },
+    ]);
+    setUrlInput("");
+  }
+
+  function removeImage(index: number) {
+    setImages((prev) => prev.filter((_, i) => i !== index));
   }
 
   async function handleLocalize(e: React.FormEvent) {
@@ -127,6 +174,8 @@ export default function HomePage() {
     setError(null);
     setPack(null);
     setSteps([]);
+
+    const imageUrls = images.map((i) => i.url);
 
     try {
       const response = await fetch("/api/localize", {
@@ -149,7 +198,8 @@ export default function HomePage() {
           },
           sourceCopyJa,
           bookingUrl,
-          imageUrl: imageUrl.trim() || undefined,
+          imageUrl: imageUrls[0] || undefined,
+          imageUrls: imageUrls.length > 0 ? imageUrls : undefined,
         }),
       });
 
@@ -184,6 +234,9 @@ export default function HomePage() {
                 setSteps((prev) => [...prev, data]);
               } else if (data.type === "result" && data.ok) {
                 setPack(data.pack);
+                if (data.pack?.visuals?.[0]) {
+                  triggerImageGen(data.pack.visuals, data.pack.target);
+                }
               } else if (data.type === "error") {
                 throw new Error(data.error || "Generation error");
               }
@@ -210,8 +263,8 @@ export default function HomePage() {
         </span>
         <h1>Visitor Campaign Localization</h1>
         <p>
-          Turn Kyoto craft business posts into market-native RedNote & Instagram campaigns — with live market research,
-          image vision analysis, & grounded facts guarantee.
+          Turn Japanese craft &amp; cultural experience posts into market-native RedNote &amp; Instagram campaigns — with live market research,
+          multi-image vision analysis, &amp; grounded facts guarantee.
         </p>
       </header>
 
@@ -219,7 +272,7 @@ export default function HomePage() {
         {/* Form Panel */}
         <div className="card">
           <h2>
-            <span>📝</span> Business & Visual Details
+            <span>📝</span> Business &amp; Visual Details
           </h2>
           <form onSubmit={handleLocalize}>
             <div className="form-group">
@@ -265,7 +318,7 @@ export default function HomePage() {
             </div>
 
             <div className="form-group">
-              <label>Hours (optional)</label>
+              <label>Hours / Availability (optional)</label>
               <input
                 className="form-control"
                 value={hours}
@@ -279,143 +332,139 @@ export default function HomePage() {
                 className="form-control"
                 value={trustedFacts}
                 onChange={(e) => setTrustedFacts(e.target.value)}
-                rows={3}
+                rows={5}
               />
             </div>
 
-            {/* Campaign Image Selector */}
+            {/* Campaign Multi-Image Selector */}
             <div className="form-group">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.35rem" }}>
-                <label style={{ marginBottom: 0 }}>Campaign Image (Vision AI Analysis)</label>
-                <div style={{ display: "flex", gap: "0.5rem" }}>
-                  <button
-                    type="button"
-                    onClick={() => setImageMode("file")}
-                    style={{
-                      background: imageMode === "file" ? "var(--accent-primary)" : "rgba(255,255,255,0.1)",
-                      color: "#fff",
-                      border: "none",
-                      padding: "0.2rem 0.6rem",
-                      borderRadius: "0.25rem",
-                      fontSize: "0.75rem",
-                      cursor: "pointer",
-                    }}
-                  >
-                    📁 Upload File
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setImageMode("url")}
-                    style={{
-                      background: imageMode === "url" ? "var(--accent-primary)" : "rgba(255,255,255,0.1)",
-                      color: "#fff",
-                      border: "none",
-                      padding: "0.2rem 0.6rem",
-                      borderRadius: "0.25rem",
-                      fontSize: "0.75rem",
-                      cursor: "pointer",
-                    }}
-                  >
-                    🔗 Image URL
-                  </button>
-                </div>
+              <label>Campaign Images (Multiple Images · Qwen-VL Vision AI Analysis)</label>
+              <div>
+                <input
+                  id="campaign-multi-image-input"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  ref={fileInputRef}
+                  onChange={handleFilesSelected}
+                  style={{ display: "none" }}
+                />
+                <label
+                  htmlFor="campaign-multi-image-input"
+                  onDrop={handleDrop}
+                  onDragOver={handleDragOver}
+                  style={{
+                    display: "block",
+                    border: "2px dashed rgba(255, 255, 255, 0.25)",
+                    borderRadius: "0.5rem",
+                    padding: "1rem",
+                    textAlign: "center",
+                    background: "rgba(15, 23, 42, 0.5)",
+                    cursor: "pointer",
+                    transition: "border-color 0.2s ease, background 0.2s ease",
+                  }}
+                >
+                  <p style={{ fontSize: "0.85rem", color: "#a5b4fc", fontWeight: 600 }}>
+                    📸 Click to choose image files (multiple allowed) or drag &amp; drop
+                  </p>
+                  <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "0.25rem" }}>
+                    Select PNG, JPG, or WEBP (Qwen-VL will analyze each image)
+                  </p>
+                </label>
               </div>
 
-              {imageMode === "file" ? (
-                <div>
-                  {/* Standard file input with label for guaranteed cross-browser click support */}
-                  <input
-                    id="campaign-image-input"
-                    type="file"
-                    accept="image/*"
-                    ref={fileInputRef}
-                    onChange={handleFileChange}
-                    style={{ display: "none" }}
-                  />
-                  <label
-                    htmlFor="campaign-image-input"
-                    onDrop={handleDrop}
-                    onDragOver={handleDragOver}
-                    style={{
-                      display: "block",
-                      border: "2px dashed rgba(255, 255, 255, 0.25)",
-                      borderRadius: "0.5rem",
-                      padding: "1.25rem",
-                      textAlign: "center",
-                      background: "rgba(15, 23, 42, 0.5)",
-                      cursor: "pointer",
-                      transition: "border-color 0.2s ease, background 0.2s ease",
-                    }}
-                  >
-                    <p style={{ fontSize: "0.9rem", color: "#a5b4fc", fontWeight: 600 }}>
-                      📸 Click here to choose an image file or drag & drop
-                    </p>
-                    <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "0.25rem" }}>
-                      Select PNG, JPG, or WEBP from your computer
-                    </p>
-                  </label>
-                </div>
-              ) : (
+              {/* URL Input */}
+              <div style={{ display: "flex", gap: "0.5rem", marginTop: "0.5rem" }}>
                 <input
                   className="form-control"
                   type="url"
-                  placeholder="https://images.unsplash.com/..."
-                  value={imageUrl}
-                  onChange={(e) => {
-                    setImageUrl(e.target.value);
-                    setFileName("");
-                  }}
+                  placeholder="https://..."
+                  value={urlInput}
+                  onChange={(e) => setUrlInput(e.target.value)}
+                  style={{ fontSize: "0.8rem", padding: "0.35rem 0.6rem" }}
                 />
-              )}
-
-              {/* Preview Thumbnail */}
-              {imageUrl && (
-                <div
+                <button
+                  type="button"
+                  onClick={addUrlImage}
                   style={{
-                    marginTop: "0.75rem",
-                    padding: "0.5rem 0.75rem",
-                    background: "rgba(0,0,0,0.4)",
-                    border: "1px solid rgba(255,255,255,0.15)",
-                    borderRadius: "0.5rem",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.75rem",
+                    background: "var(--accent-primary)",
+                    color: "#fff",
+                    border: "none",
+                    padding: "0.35rem 0.75rem",
+                    borderRadius: "0.375rem",
+                    fontSize: "0.75rem",
+                    cursor: "pointer",
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  <img
-                    src={imageUrl}
-                    alt="Uploaded campaign image"
-                    style={{
-                      width: "60px",
-                      height: "60px",
-                      objectFit: "cover",
-                      borderRadius: "0.375rem",
-                      border: "1px solid rgba(255,255,255,0.2)",
-                    }}
-                  />
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontSize: "0.85rem", fontWeight: 600, color: "#fff", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                      {fileName || "Image Ready for Qwen-VL Vision"}
-                    </p>
-                    <span className="badge badge-purple" style={{ fontSize: "0.65rem" }}>
-                      Vision AI Enabled
-                    </span>
+                  + Add URL
+                </button>
+              </div>
+
+              {/* Uploaded Thumbnails Grid */}
+              {images.length > 0 && (
+                <div style={{ marginTop: "0.75rem" }}>
+                  <p style={{ fontSize: "0.8rem", color: "#a5b4fc", fontWeight: 600, marginBottom: "0.5rem" }}>
+                    Selected Images ({images.length})
+                  </p>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem" }}>
+                    {images.map((img, idx) => (
+                      <div
+                        key={idx}
+                        style={{
+                          position: "relative",
+                          height: "75px",
+                          borderRadius: "0.375rem",
+                          overflow: "hidden",
+                          border: "1px solid rgba(255,255,255,0.2)",
+                          background: "rgba(0,0,0,0.4)",
+                        }}
+                      >
+                        <img
+                          src={img.url}
+                          alt={`Uploaded image ${idx + 1}`}
+                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        />
+                        <span
+                          style={{
+                            position: "absolute",
+                            bottom: "2px",
+                            left: "2px",
+                            background: "rgba(0,0,0,0.7)",
+                            color: "#fff",
+                            fontSize: "0.65rem",
+                            padding: "1px 4px",
+                            borderRadius: "2px",
+                          }}
+                        >
+                          #{idx + 1}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => removeImage(idx)}
+                          style={{
+                            position: "absolute",
+                            top: "2px",
+                            right: "2px",
+                            background: "rgba(239, 68, 68, 0.8)",
+                            color: "#fff",
+                            border: "none",
+                            borderRadius: "50%",
+                            width: "18px",
+                            height: "18px",
+                            fontSize: "10px",
+                            cursor: "pointer",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                          title="Remove"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    ))}
                   </div>
-                  <button
-                    type="button"
-                    onClick={clearImage}
-                    style={{
-                      background: "rgba(239, 68, 68, 0.2)",
-                      border: "1px solid rgba(239, 68, 68, 0.4)",
-                      color: "#fca5a5",
-                      borderRadius: "0.25rem",
-                      padding: "0.25rem 0.5rem",
-                      fontSize: "0.75rem",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Remove
-                  </button>
                 </div>
               )}
             </div>
@@ -426,7 +475,7 @@ export default function HomePage() {
                 className="form-control"
                 value={sourceCopyJa}
                 onChange={(e) => setSourceCopyJa(e.target.value)}
-                rows={3}
+                rows={5}
                 required
               />
             </div>
@@ -526,7 +575,7 @@ export default function HomePage() {
             <div style={{ textAlign: "center", padding: "4rem 1rem", color: "var(--text-muted)" }}>
               <p style={{ fontSize: "1.2rem", marginBottom: "0.5rem" }}>No Campaign Pack generated yet.</p>
               <p style={{ fontSize: "0.9rem" }}>
-                Upload an image or paste a URL on the left, then click{" "}
+                Upload images or paste URLs on the left, then click{" "}
                 <strong>Generate Campaign Pack</strong> to run the real-time agent stream.
               </p>
             </div>
@@ -534,47 +583,78 @@ export default function HomePage() {
 
           {pack && (
             <div>
-              {/* Grounding Verdict */}
-              <div style={{ marginBottom: "1.5rem" }}>
-                <span className={`badge ${pack.groundingVerdict?.passed ? "badge-green" : "badge-pink"}`}>
-                  Grounding Auditor: {pack.groundingVerdict?.passed ? "Passed ✓" : "Flagged Issues"}
-                </span>
-                {pack.groundingVerdict?.issues?.length > 0 && (
-                  <ul style={{ marginTop: "0.5rem", paddingLeft: "1.2rem", color: "#fca5a5", fontSize: "0.875rem" }}>
-                    {pack.groundingVerdict.issues.map((issue: string, idx: number) => (
-                      <li key={idx}>{issue}</li>
-                    ))}
-                  </ul>
-                )}
+              {/* Toast Notification */}
+              {toastMsg && <div className="toast">✓ {toastMsg}</div>}
+
+              {/* Result Hero Banner */}
+              <div className="result-hero" style={{ marginBottom: "1.5rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
+                  <div>
+                    <span className="badge badge-purple" style={{ marginBottom: "0.5rem" }}>
+                      ⚡ {pack.target === "china-rednote" ? "🇨🇳 REDNOTE (小红书)" : "🇸🇬 INSTAGRAM (SINGAPORE)"} CAMPAIGN READY
+                    </span>
+                    <h2 style={{ fontSize: "1.5rem", fontWeight: 800, margin: "0.25rem 0", color: "#fff" }}>
+                      {pack.copy?.title || "Localized Campaign Deliverables"}
+                    </h2>
+                    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
+                      <span className={`badge ${pack.groundingVerdict?.passed ? "badge-green" : "badge-pink"}`}>
+                        Grounding Auditor: {pack.groundingVerdict?.passed ? "Passed ✓" : "Flagged Issues"}
+                      </span>
+                      {images.length > 0 && (
+                        <span className="badge badge-purple">
+                          Qwen-VL Vision Analyzed ({images.length} Image{images.length > 1 ? "s" : ""})
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="btn-secondary"
+                    onClick={() => {
+                      const fullText = `${pack.copy.title}\n\n${pack.copy.body}\n\n${pack.copy.callToAction}\n\n${pack.copy.hashtags?.join(" ")}`;
+                      copyToClipboard(fullText, "Full Campaign Post Copied to Clipboard!");
+                    }}
+                    style={{ background: "linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%)", border: "none", padding: "0.6rem 1rem", fontSize: "0.85rem" }}
+                  >
+                    📋 Copy Full Post Package
+                  </button>
+                </div>
               </div>
 
-              {/* Rationale */}
-              <div style={{ marginBottom: "1.5rem" }}>
-                <div className="section-title">💡 Strategic Rationale</div>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.95rem" }}>{pack.rationale}</p>
-              </div>
+                    {/* Section 1: Localized Copy */}
+              <div style={{ marginBottom: "2rem" }}>
+                <div className="section-title">📱 Localized Campaign Copy</div>
+                <div className="copy-card">
+                  <div className="copy-action-bar">
+                    <span style={{ fontSize: "0.85rem", color: "#a5b4fc", fontWeight: 600 }}>
+                      Market-Native Post ({pack.target === "china-rednote" ? "Simplified Chinese / RedNote" : "English / Instagram"})
+                    </span>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => copyToClipboard(pack.copy.title + "\n\n" + pack.copy.body + "\n\n" + pack.copy.callToAction, "Caption Copied!")}
+                    >
+                      📋 Copy Copywriting Text
+                    </button>
+                  </div>
 
-              {/* Localized Copy */}
-              <div style={{ marginBottom: "1.5rem" }}>
-                <div className="section-title">📱 Localized Copy</div>
-                <div
-                  style={{
-                    background: "rgba(15, 23, 42, 0.7)",
-                    padding: "1rem",
-                    borderRadius: "0.5rem",
-                    border: "1px solid rgba(255, 255, 255, 0.1)",
-                  }}
-                >
-                  <h3 style={{ fontSize: "1.1rem", marginBottom: "0.5rem" }}>{pack.copy.title}</h3>
-                  <p style={{ whiteSpace: "pre-wrap", fontSize: "0.95rem", marginBottom: "0.75rem" }}>
+                  <h3 style={{ fontSize: "1.25rem", color: "#fff", marginBottom: "0.75rem", lineHeight: 1.4 }}>
+                    {pack.copy.title}
+                  </h3>
+                  <p style={{ whiteSpace: "pre-wrap", fontSize: "0.95rem", color: "#e2e8f0", lineHeight: 1.7, marginBottom: "1rem" }}>
                     {pack.copy.body}
                   </p>
-                  <p style={{ color: "var(--accent-emerald)", fontWeight: 600, fontSize: "0.9rem" }}>
-                    👉 {pack.copy.callToAction}
-                  </p>
+
+                  <div style={{ background: "rgba(16, 185, 129, 0.15)", border: "1px solid rgba(16, 185, 129, 0.3)", padding: "0.75rem 1rem", borderRadius: "0.5rem", marginBottom: "1rem" }}>
+                    <p style={{ color: "#6ee7b7", fontWeight: 600, fontSize: "0.9rem", margin: 0 }}>
+                      👉 {pack.copy.callToAction}
+                    </p>
+                  </div>
+
                   <div className="tag-list">
                     {pack.copy.hashtags?.map((tag: string, idx: number) => (
-                      <span key={idx} className="tag">
+                      <span key={idx} className="tag" style={{ background: "rgba(99, 102, 241, 0.2)", border: "1px solid rgba(99, 102, 241, 0.3)", color: "#c7d2fe" }}>
                         {tag}
                       </span>
                     ))}
@@ -582,42 +662,127 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Visual Spec & Image Preview */}
-              {pack.visuals?.[0] && (
-                <div style={{ marginBottom: "1.5rem" }}>
-                  <div className="section-title">🖼️ Campaign Visual Spec</div>
-                  <div className="visual-preview">
-                    {imageUrl && (
-                      <div style={{ marginBottom: "1rem", borderRadius: "0.5rem", overflow: "hidden" }}>
-                        <img
-                          src={imageUrl}
-                          alt="Analyzed campaign visual"
-                          style={{ width: "100%", maxHeight: "250px", objectFit: "cover" }}
-                        />
+              {/* Section 2: AI Promotional Poster Generator */}
+              <div style={{ marginBottom: "2rem" }}>
+                <div className="section-title">🎨 AI Promotional Poster &amp; Visual Spec</div>
+                <div className="visual-preview">
+                  {images.length > 0 && (
+                    <div style={{ marginBottom: "1.25rem" }}>
+                      <p style={{ fontSize: "0.8rem", color: "#a5b4fc", fontWeight: 600, marginBottom: "0.5rem" }}>
+                        📸 Source Visuals Analyzed by Qwen-VL ({images.length}):
+                      </p>
+                      <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(images.length, 3)}, 1fr)`, gap: "0.5rem" }}>
+                        {images.map((img, i) => (
+                          <img
+                            key={i}
+                            src={img.url}
+                            alt={`Source Visual ${i + 1}`}
+                            style={{ width: "100%", height: "100px", objectFit: "cover", borderRadius: "0.375rem" }}
+                          />
+                        ))}
                       </div>
-                    )}
+                    </div>
+                  )}
+
+                  <div style={{ background: "rgba(15, 23, 42, 0.6)", padding: "1rem", borderRadius: "0.5rem", marginBottom: "1.25rem", border: "1px solid rgba(255,255,255,0.1)" }}>
                     <span className="badge badge-purple" style={{ marginBottom: "0.5rem" }}>
-                      Aspect Ratio: {pack.visuals[0].aspectRatio}
+                      Recommended Aspect Ratio: {pack.visuals?.[0]?.aspectRatio || "1:1"}
                     </span>
-                    <h4 style={{ fontSize: "1.2rem", marginTop: "0.25rem" }}>{pack.visuals[0].headline}</h4>
-                    {pack.visuals[0].subhead && (
+                    <h4 style={{ fontSize: "1.2rem", marginTop: "0.25rem", color: "#fff" }}>
+                      {pack.visuals?.[0]?.headline || pack.copy.title}
+                    </h4>
+                    {pack.visuals?.[0]?.subhead && (
                       <p style={{ color: "var(--text-muted)", fontSize: "0.95rem" }}>{pack.visuals[0].subhead}</p>
                     )}
-                    <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", color: "#a5b4fc" }}>
-                      🎯 <strong>Focus Hint:</strong> {pack.visuals[0].focusHint}
-                    </p>
+                    {pack.visuals?.[0]?.focusHint && (
+                      <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", color: "#a5b4fc" }}>
+                        🎯 <strong>Focus Hint:</strong> {pack.visuals[0].focusHint}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* AI Poster Generation CTA */}
+                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "1rem" }}>
+                    <button
+                      type="button"
+                      onClick={handleGenerateCampaignImage}
+                      disabled={generatingImage}
+                      className="btn-primary"
+                      style={{
+                        background: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)",
+                        width: "100%",
+                        padding: "1rem",
+                        fontSize: "1rem",
+                        fontWeight: 700,
+                        cursor: "pointer",
+                        boxShadow: "0 0 20px rgba(168, 85, 247, 0.4)",
+                      }}
+                    >
+                      {generatingImage ? (
+                        <>
+                          <span className="loading-spinner"></span>
+                          Generating High-Res AI Campaign Poster (Wanx/DALL-E)...
+                        </>
+                      ) : (
+                        "🎨 Generate / Refresh AI Campaign Poster"
+                      )}
+                    </button>
+
+                    {imageGenError && (
+                      <p style={{ color: "#fca5a5", fontSize: "0.85rem", marginTop: "0.5rem" }}>
+                        ⚠️ {imageGenError}
+                      </p>
+                    )}
+
+                    {/* Display Generated AI Image */}
+                    {generatedImageUrl && (
+                      <div style={{ marginTop: "1.25rem", textAlign: "center" }}>
+                        <p style={{ fontSize: "0.9rem", color: "var(--accent-emerald)", fontWeight: 600, marginBottom: "0.5rem" }}>
+                          ✨ High-Res AI Campaign Poster Generated:
+                        </p>
+                        <div style={{ borderRadius: "0.75rem", overflow: "hidden", border: "2px solid rgba(168, 85, 247, 0.6)", boxShadow: "0 0 30px rgba(168,85,247,0.3)" }}>
+                          <img
+                            src={generatedImageUrl}
+                            alt="Generated AI Campaign Poster"
+                            style={{ width: "100%", maxHeight: "450px", objectFit: "contain", background: "#000" }}
+                          />
+                        </div>
+                        <a
+                          href={generatedImageUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: "inline-block",
+                            marginTop: "0.75rem",
+                            color: "#a5b4fc",
+                            fontSize: "0.9rem",
+                            textDecoration: "underline",
+                            fontWeight: 600,
+                          }}
+                        >
+                          🔗 Open High-Resolution Image in New Tab
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
-              )}
+              </div>
 
-              {/* Market Signals & Evidence */}
-              <div>
-                <div className="section-title">📊 Live Evidence & Market Signals</div>
-                {pack.evidenceReport?.signals?.map((sig: any, idx: number) => (
-                  <div key={idx} className="evidence-box">
-                    <p style={{ fontWeight: 600, fontSize: "0.9rem" }}>{sig.claim}</p>
-                  </div>
-                ))}
+              {/* Section 3: Swarm Rationale & Evidence */}
+              <div style={{ marginBottom: "2rem" }}>
+                <div style={{ background: "rgba(15, 23, 42, 0.8)", padding: "1.25rem", borderRadius: "0.75rem", border: "1px solid rgba(255,255,255,0.1)", marginBottom: "1.25rem" }}>
+                  <div className="section-title">💡 Swarm Strategic Rationale</div>
+                  <p style={{ color: "#cbd5e1", fontSize: "0.95rem", lineHeight: 1.6 }}>{pack.rationale}</p>
+                </div>
+
+                <div>
+                  <div className="section-title">📊 Live Evidence &amp; Market Signals</div>
+                  {pack.evidenceReport?.signals?.map((sig: any, idx: number) => (
+                    <div key={idx} className="evidence-box">
+                      <p style={{ fontWeight: 600, fontSize: "0.9rem", color: "#f8fafc" }}>{sig.claim}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           )}
