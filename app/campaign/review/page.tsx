@@ -10,20 +10,22 @@ import {
   FileTextIcon,
   ImageIcon,
   AlertOctagonIcon,
+  SparklesIcon,
+  Loader2Icon,
+  ExternalLinkIcon,
 } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import {
-  CAROUSEL_SLIDES,
-  COMPARISON_ROWS,
-  EVIDENCE_ITEMS,
-  SAMPLE_SOURCE_POST,
-} from "@/lib/mock/data";
 
 export default function CampaignReviewPage() {
   const [pack, setPack] = useState<any>(null);
+
+  // AI Poster Generation State
+  const [generatingImage, setGeneratingImage] = useState(false);
+  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
+  const [imageGenError, setImageGenError] = useState<string | null>(null);
 
   useEffect(() => {
     const raw = sessionStorage.getItem("campaign_pack");
@@ -45,6 +47,39 @@ export default function CampaignReviewPage() {
     a.download = `campaign_pack_${pack.target || "localized"}.json`;
     a.click();
     URL.revokeObjectURL(url);
+  }
+
+  async function handleGeneratePoster() {
+    if (!pack?.visuals?.[0]) return;
+    setGeneratingImage(true);
+    setImageGenError(null);
+
+    const visual = pack.visuals[0];
+
+    try {
+      const res = await fetch("/api/generate-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          headline: visual.headline,
+          subhead: visual.subhead,
+          focusHint: visual.focusHint,
+          aspectRatio: visual.aspectRatio || "3:4",
+          target: pack.target || "china-rednote",
+        }),
+      });
+
+      const data = await res.json();
+      if (data.ok && data.imageUrl) {
+        setGeneratedImageUrl(data.imageUrl);
+      } else {
+        setImageGenError(data.error || "Failed to generate AI poster image");
+      }
+    } catch (err: any) {
+      setImageGenError(err.message || String(err));
+    } finally {
+      setGeneratingImage(false);
+    }
   }
 
   const copy = pack?.copy;
@@ -112,25 +147,25 @@ export default function CampaignReviewPage() {
         )}
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          {/* LEFT — visuals + pack */}
+          {/* LEFT — visuals + AI Poster Generation CTA */}
           <div className="space-y-6">
             <Card className="p-6 shadow-card">
               <div className="mb-4">
                 <h2 className="font-jp text-lg font-bold text-ink">
-                  キャンペーンビジュアル仕様
+                  キャンペーンビジュアル仕様 &amp; AIポスター
                 </h2>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-                  Campaign Visual Spec
+                  Campaign Visual Spec &amp; AI Image Generation
                 </p>
               </div>
 
               {visual ? (
-                <div className="rounded-2xl border border-black/10 bg-canvas p-5 space-y-3">
+                <div className="rounded-2xl border border-black/10 bg-canvas p-5 space-y-4">
                   <div className="flex justify-between items-center">
                     <Badge className="bg-indigo-100 text-indigo-800 border-none text-[10px]">
                       Aspect Ratio: {visual.aspectRatio || "3:4"}
                     </Badge>
-                    <span className="text-xs text-ink/50 font-medium">1-Slide Visual</span>
+                    <span className="text-xs text-ink/50 font-medium">1-Slide Visual Spec</span>
                   </div>
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-crimson block mb-0.5">
@@ -156,6 +191,62 @@ export default function CampaignReviewPage() {
                       <p className="text-xs text-indigo-900">{visual.focusHint}</p>
                     </div>
                   )}
+
+                  {/* AI Poster Image Generation CTA */}
+                  <div className="pt-4 border-t border-black/10">
+                    <Button
+                      type="button"
+                      onClick={handleGeneratePoster}
+                      disabled={generatingImage}
+                      className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 shadow-md"
+                    >
+                      {generatingImage ? (
+                        <>
+                          <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
+                          AIポスター画像を生成中 (Wanx/DALL-E)...
+                        </>
+                      ) : (
+                        <>
+                          <SparklesIcon className="mr-2 h-4 w-4" />
+                          🎨 ローカライズAIポスター画像を生成 (Generate AI Poster)
+                        </>
+                      )}
+                    </Button>
+
+                    {imageGenError && (
+                      <p className="mt-2 text-xs text-red-600">
+                        ⚠️ {imageGenError}
+                      </p>
+                    )}
+
+                    {/* Display Generated AI Image */}
+                    {generatedImageUrl && (
+                      <div className="mt-4 rounded-xl border border-purple-200 bg-purple-50/50 p-3 text-center">
+                        <p className="mb-2 text-xs font-bold text-purple-900 flex items-center justify-center gap-1">
+                          <SparklesIcon className="h-3.5 w-3.5 text-purple-600" />
+                          生成されたAIポスター画像 (Generated AI Poster)
+                        </p>
+                        <div className="overflow-hidden rounded-lg border border-purple-300 shadow-sm bg-black">
+                          <img
+                            src={generatedImageUrl}
+                            alt="Generated AI Campaign Poster"
+                            className="max-h-96 w-full object-contain mx-auto"
+                          />
+                        </div>
+                        <div className="mt-3 flex items-center justify-center gap-2">
+                          <a
+                            href={generatedImageUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-bold text-purple-700 hover:underline"
+                          >
+                            <ExternalLinkIcon className="h-3.5 w-3.5" />
+                            高解像度で開く
+                          </a>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <p className="text-xs text-ink/50">ビジュアル仕様が読み込めませんでした。</p>

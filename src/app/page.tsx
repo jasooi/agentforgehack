@@ -586,17 +586,17 @@ export default function HomePage() {
               {/* Toast Notification */}
               {toastMsg && <div className="toast">✓ {toastMsg}</div>}
 
-              {/* Result Hero Banner */}
+              {/* Verified Auditor Header Banner */}
               <div className="result-hero" style={{ marginBottom: "1.5rem" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
                   <div>
                     <span className="badge badge-purple" style={{ marginBottom: "0.5rem" }}>
-                      ⚡ {pack.target === "china-rednote" ? "🇨🇳 REDNOTE (小红书)" : "🇸🇬 INSTAGRAM (SINGAPORE)"} CAMPAIGN READY
+                      ⚡ {pack.target === "china-rednote" ? "🇨🇳 REDNOTE (小红书)" : "🇸🇬 INSTAGRAM"} CAMPAIGN PACK READY
                     </span>
-                    <h2 style={{ fontSize: "1.5rem", fontWeight: 800, margin: "0.25rem 0", color: "#fff" }}>
-                      {pack.copy?.title || "Localized Campaign Deliverables"}
+                    <h2 style={{ fontSize: "1.4rem", fontWeight: 800, margin: "0.2rem 0", color: "#fff" }}>
+                      {pack.copy?.title || "Localized Campaign Package"}
                     </h2>
-                    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
+                    <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.35rem" }}>
                       <span className={`badge ${pack.groundingVerdict?.passed ? "badge-green" : "badge-pink"}`}>
                         Grounding Auditor: {pack.groundingVerdict?.passed ? "Passed ✓" : "Flagged Issues"}
                       </span>
@@ -610,36 +610,146 @@ export default function HomePage() {
 
                   <button
                     type="button"
-                    className="btn-secondary"
+                    className="btn-primary"
                     onClick={() => {
                       const fullText = `${pack.copy.title}\n\n${pack.copy.body}\n\n${pack.copy.callToAction}\n\n${pack.copy.hashtags?.join(" ")}`;
                       copyToClipboard(fullText, "Full Campaign Post Copied to Clipboard!");
                     }}
-                    style={{ background: "linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%)", border: "none", padding: "0.6rem 1rem", fontSize: "0.85rem" }}
+                    style={{
+                      background: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+                      border: "none",
+                      padding: "0.65rem 1.25rem",
+                      fontSize: "0.9rem",
+                      fontWeight: 700,
+                      boxShadow: "0 0 15px rgba(16, 185, 129, 0.4)",
+                    }}
                   >
                     📋 Copy Full Post Package
                   </button>
                 </div>
               </div>
 
-                    {/* Section 1: Localized Copy */}
-              <div style={{ marginBottom: "2rem" }}>
-                <div className="section-title">📱 Localized Campaign Copy</div>
-                <div className="copy-card">
-                  <div className="copy-action-bar">
-                    <span style={{ fontSize: "0.85rem", color: "#a5b4fc", fontWeight: 600 }}>
-                      Market-Native Post ({pack.target === "china-rednote" ? "Simplified Chinese / RedNote" : "English / Instagram"})
+              {/* --- Social Media Post Mockup Preview --- */}
+              <div
+                style={{
+                  background: "linear-gradient(180deg, rgba(30, 27, 75, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%)",
+                  border: pack.target === "china-rednote" ? "2px solid rgba(255, 36, 66, 0.5)" : "2px solid rgba(225, 48, 108, 0.5)",
+                  borderRadius: "1rem",
+                  padding: "1.5rem",
+                  boxShadow: pack.target === "china-rednote" ? "0 0 35px rgba(255, 36, 66, 0.2)" : "0 0 35px rgba(225, 48, 108, 0.2)",
+                  marginBottom: "2rem",
+                }}
+              >
+                {/* Mockup Top Profile Header */}
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem", borderBottom: "1px solid rgba(255,255,255,0.1)", paddingBottom: "0.75rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                    <div style={{ width: "42px", height: "42px", borderRadius: "50%", background: "linear-gradient(135deg, #a855f7, #ec4899)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.2rem", color: "#fff", fontWeight: 700 }}>
+                      👘
+                    </div>
+                    <div>
+                      <h4 style={{ color: "#fff", fontSize: "1rem", fontWeight: 700, margin: 0 }}>
+                        {businessName}
+                      </h4>
+                      <p style={{ color: "#a5b4fc", fontSize: "0.75rem", margin: 0 }}>
+                        Verified Host • {location}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span
+                    style={{
+                      background: pack.target === "china-rednote" ? "#ff2442" : "linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)",
+                      color: "#fff",
+                      padding: "0.35rem 0.85rem",
+                      borderRadius: "999px",
+                      fontSize: "0.8rem",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {pack.target === "china-rednote" ? "🇨🇳 小红书 REDNOTE PREVIEW" : "🇸🇬 INSTAGRAM PREVIEW"}
+                  </span>
+                </div>
+
+                {/* AI Poster Showcase Card */}
+                <div style={{ marginBottom: "1.25rem", borderRadius: "0.75rem", overflow: "hidden", border: "1px solid rgba(255,255,255,0.15)", background: "#090d16", padding: "1rem" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem" }}>
+                    <span style={{ fontSize: "0.85rem", color: "#e2e8f0", fontWeight: 700 }}>
+                      🎨 AI Promotional Campaign Poster ({pack.visuals?.[0]?.aspectRatio || "1:1"})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleGenerateCampaignImage}
+                      disabled={generatingImage}
+                      className="btn-secondary"
+                      style={{ background: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)", border: "none" }}
+                    >
+                      {generatingImage ? "⏳ Generating..." : "🎨 Re-Generate AI Poster"}
+                    </button>
+                  </div>
+
+                  {/* Display Source Visuals Side-by-Side if available */}
+                  {images.length > 0 && !generatedImageUrl && (
+                    <div style={{ marginBottom: "1rem" }}>
+                      <p style={{ fontSize: "0.75rem", color: "#a5b4fc", marginBottom: "0.35rem" }}>
+                        Source Visuals Analyzed by Qwen-VL ({images.length}):
+                      </p>
+                      <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(images.length, 3)}, 1fr)`, gap: "0.5rem" }}>
+                        {images.map((img, i) => (
+                          <img key={i} src={img.url} alt={`Source ${i + 1}`} style={{ width: "100%", height: "90px", objectFit: "cover", borderRadius: "0.375rem" }} />
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Poster Image or Generator Canvas */}
+                  {generatedImageUrl ? (
+                    <div style={{ borderRadius: "0.5rem", overflow: "hidden", border: "2px solid rgba(168,85,247,0.5)" }}>
+                      <img src={generatedImageUrl} alt="Generated AI Campaign Poster" style={{ width: "100%", maxHeight: "420px", objectFit: "contain", background: "#000" }} />
+                    </div>
+                  ) : (
+                    <div style={{ padding: "2rem 1rem", textAlign: "center", background: "rgba(255,255,255,0.03)", borderRadius: "0.5rem" }}>
+                      {generatingImage ? (
+                        <div>
+                          <span className="loading-spinner" style={{ width: "2rem", height: "2rem" }}></span>
+                          <p style={{ marginTop: "0.5rem", color: "#c084fc", fontWeight: 600 }}>Synthesizing High-Res AI Poster via Wanx/DALL-E...</p>
+                        </div>
+                      ) : (
+                        <div>
+                          <p style={{ fontSize: "0.9rem", color: "#94a3b8", marginBottom: "0.75rem" }}>
+                            🎯 Spec Headline: "{pack.visuals?.[0]?.headline || pack.copy.title}"
+                          </p>
+                          <button
+                            type="button"
+                            onClick={handleGenerateCampaignImage}
+                            className="btn-primary"
+                            style={{ background: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)", width: "auto", padding: "0.6rem 1.5rem", fontSize: "0.9rem" }}
+                          >
+                            🎨 Click Here to Generate AI Campaign Poster
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {imageGenError && <p style={{ color: "#fca5a5", fontSize: "0.8rem", marginTop: "0.5rem" }}>⚠️ {imageGenError}</p>}
+                </div>
+
+                {/* Localized Post Copy Content */}
+                <div style={{ background: "rgba(15, 23, 42, 0.7)", padding: "1.25rem", borderRadius: "0.75rem", border: "1px solid rgba(255,255,255,0.1)", marginBottom: "1rem" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.5rem" }}>
+                    <span style={{ fontSize: "0.75rem", color: "#a5b4fc", fontWeight: 700, textTransform: "uppercase" }}>
+                      Market-Native Copywriting ({pack.target === "china-rednote" ? "Simplified Chinese" : "English"})
                     </span>
                     <button
                       type="button"
                       className="btn-secondary"
                       onClick={() => copyToClipboard(pack.copy.title + "\n\n" + pack.copy.body + "\n\n" + pack.copy.callToAction, "Caption Copied!")}
                     >
-                      📋 Copy Copywriting Text
+                      📋 Copy Caption
                     </button>
                   </div>
 
-                  <h3 style={{ fontSize: "1.25rem", color: "#fff", marginBottom: "0.75rem", lineHeight: 1.4 }}>
+                  <h3 style={{ fontSize: "1.25rem", color: "#fff", fontWeight: 800, marginBottom: "0.75rem", lineHeight: 1.4 }}>
                     {pack.copy.title}
                   </h3>
                   <p style={{ whiteSpace: "pre-wrap", fontSize: "0.95rem", color: "#e2e8f0", lineHeight: 1.7, marginBottom: "1rem" }}>
@@ -660,115 +770,19 @@ export default function HomePage() {
                     ))}
                   </div>
                 </div>
-              </div>
 
-              {/* Section 2: AI Promotional Poster Generator */}
-              <div style={{ marginBottom: "2rem" }}>
-                <div className="section-title">🎨 AI Promotional Poster &amp; Visual Spec</div>
-                <div className="visual-preview">
-                  {images.length > 0 && (
-                    <div style={{ marginBottom: "1.25rem" }}>
-                      <p style={{ fontSize: "0.8rem", color: "#a5b4fc", fontWeight: 600, marginBottom: "0.5rem" }}>
-                        📸 Source Visuals Analyzed by Qwen-VL ({images.length}):
-                      </p>
-                      <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.min(images.length, 3)}, 1fr)`, gap: "0.5rem" }}>
-                        {images.map((img, i) => (
-                          <img
-                            key={i}
-                            src={img.url}
-                            alt={`Source Visual ${i + 1}`}
-                            style={{ width: "100%", height: "100px", objectFit: "cover", borderRadius: "0.375rem" }}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  <div style={{ background: "rgba(15, 23, 42, 0.6)", padding: "1rem", borderRadius: "0.5rem", marginBottom: "1.25rem", border: "1px solid rgba(255,255,255,0.1)" }}>
-                    <span className="badge badge-purple" style={{ marginBottom: "0.5rem" }}>
-                      Recommended Aspect Ratio: {pack.visuals?.[0]?.aspectRatio || "1:1"}
-                    </span>
-                    <h4 style={{ fontSize: "1.2rem", marginTop: "0.25rem", color: "#fff" }}>
-                      {pack.visuals?.[0]?.headline || pack.copy.title}
-                    </h4>
-                    {pack.visuals?.[0]?.subhead && (
-                      <p style={{ color: "var(--text-muted)", fontSize: "0.95rem" }}>{pack.visuals[0].subhead}</p>
-                    )}
-                    {pack.visuals?.[0]?.focusHint && (
-                      <p style={{ marginTop: "0.5rem", fontSize: "0.85rem", color: "#a5b4fc" }}>
-                        🎯 <strong>Focus Hint:</strong> {pack.visuals[0].focusHint}
-                      </p>
-                    )}
+                {/* Simulated Social Engagement Bar */}
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "0.75rem", borderTop: "1px solid rgba(255,255,255,0.1)", fontSize: "0.85rem", color: "#94a3b8" }}>
+                  <div style={{ display: "flex", gap: "1.25rem" }}>
+                    <span>❤️ 2.4k Likes</span>
+                    <span>⭐ 1.1k Saves</span>
+                    <span>💬 480 Comments</span>
                   </div>
-
-                  {/* AI Poster Generation CTA */}
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.1)", paddingTop: "1rem" }}>
-                    <button
-                      type="button"
-                      onClick={handleGenerateCampaignImage}
-                      disabled={generatingImage}
-                      className="btn-primary"
-                      style={{
-                        background: "linear-gradient(135deg, #a855f7 0%, #ec4899 100%)",
-                        width: "100%",
-                        padding: "1rem",
-                        fontSize: "1rem",
-                        fontWeight: 700,
-                        cursor: "pointer",
-                        boxShadow: "0 0 20px rgba(168, 85, 247, 0.4)",
-                      }}
-                    >
-                      {generatingImage ? (
-                        <>
-                          <span className="loading-spinner"></span>
-                          Generating High-Res AI Campaign Poster (Wanx/DALL-E)...
-                        </>
-                      ) : (
-                        "🎨 Generate / Refresh AI Campaign Poster"
-                      )}
-                    </button>
-
-                    {imageGenError && (
-                      <p style={{ color: "#fca5a5", fontSize: "0.85rem", marginTop: "0.5rem" }}>
-                        ⚠️ {imageGenError}
-                      </p>
-                    )}
-
-                    {/* Display Generated AI Image */}
-                    {generatedImageUrl && (
-                      <div style={{ marginTop: "1.25rem", textAlign: "center" }}>
-                        <p style={{ fontSize: "0.9rem", color: "var(--accent-emerald)", fontWeight: 600, marginBottom: "0.5rem" }}>
-                          ✨ High-Res AI Campaign Poster Generated:
-                        </p>
-                        <div style={{ borderRadius: "0.75rem", overflow: "hidden", border: "2px solid rgba(168, 85, 247, 0.6)", boxShadow: "0 0 30px rgba(168,85,247,0.3)" }}>
-                          <img
-                            src={generatedImageUrl}
-                            alt="Generated AI Campaign Poster"
-                            style={{ width: "100%", maxHeight: "450px", objectFit: "contain", background: "#000" }}
-                          />
-                        </div>
-                        <a
-                          href={generatedImageUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            display: "inline-block",
-                            marginTop: "0.75rem",
-                            color: "#a5b4fc",
-                            fontSize: "0.9rem",
-                            textDecoration: "underline",
-                            fontWeight: 600,
-                          }}
-                        >
-                          🔗 Open High-Resolution Image in New Tab
-                        </a>
-                      </div>
-                    )}
-                  </div>
+                  <span style={{ color: "#6ee7b7", fontWeight: 600 }}>✓ Ready to Publish</span>
                 </div>
               </div>
 
-              {/* Section 3: Swarm Rationale & Evidence */}
+              {/* Swarm Strategic Rationale & Market Evidence */}
               <div style={{ marginBottom: "2rem" }}>
                 <div style={{ background: "rgba(15, 23, 42, 0.8)", padding: "1.25rem", borderRadius: "0.75rem", border: "1px solid rgba(255,255,255,0.1)", marginBottom: "1.25rem" }}>
                   <div className="section-title">💡 Swarm Strategic Rationale</div>

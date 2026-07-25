@@ -46,67 +46,68 @@ export const CAMPAIGN_TARGETS: CampaignTarget[] = [
 ];
 
 export const BUSINESS_PROFILE: BusinessProfile = {
-  name: "KANA HATTORI",
-  nameEn: "Kana Hattori - Licensed Interpreter Guide & Tea Master",
-  category: "全国通訳案内士 · 茶道 裏千家 準教授",
-  categoryEn: "Licensed Interpreter Guide · Urasenke Tea Ceremony Associate Professor",
+  name: "清水焼 陶芸工房 洛山",
+  nameEn: "Kiyomizu Pottery Studio Rakuzan",
+  category: "京焼・清水焼 伝統工芸体験工房",
+  categoryEn: "Traditional Kiyomizu Pottery & Ceramic Workshop",
   descriptionJp:
-    "海外富裕層VIPの心を掴む、本質的な日本文化の教養とおもてなし。2009年より世界の富裕層VIPをおもてなし。茶道・能・狂言・三味線・日舞・和菓子を自ら学び続け、実体験に基づく生きた和の教養を届ける。",
-  location: "大阪 / 京都",
-  address: "大阪府 / 京都府（完全予約制プライベートセッション）",
-  hours: "完全予約制",
-  duration: "完全プライベート体験",
-  price: "プライベートVIP料金",
-  languages: "日本語・英語（全国通訳案内士）",
-  bookingUrl: "https://mindfulnessjourneys-japan.com/japanologyvideo",
+    "京都・清水寺参道にある創業120年の伝統窯元。伝統工芸士による本格的なろくろ・手ひねり体験を提供。海外からの旅行者へ英語で日本の陶芸文化と職人技をお伝えします。",
+  location: "京都・清水",
+  address: "京都市東山区清水1丁目（清水寺徒歩5分）",
+  hours: "10:00 - 18:00（水曜定休）",
+  duration: "90分間本格体験",
+  price: "お一人様 6,500円（焼成・海外配送代込）",
+  languages: "日本語・英語対応",
+  bookingUrl: "https://kiyomizu-rakuzan.example.jp/book",
   fictional: false,
 };
 
 export const TRUSTED_FACTS: TrustedFact[] = [
-  { label: "Instructor", labelJp: "主宰", value: "KANA HATTORI（英語 全国通訳案内士 / 茶道 裏千家 準教授）" },
-  { label: "VIP Experience", labelJp: "実績", value: "2009年〜世界の富裕層VIPをおもてなし" },
-  { label: "Students", labelJp: "受講生数", value: "延べ1,400名以上、外部講座/研修登壇50回以上" },
-  { label: "Curriculum", labelJp: "教養内容", value: "茶道・能・狂言・三味線・日舞・和菓子づくり" },
-  { label: "Wagashi", labelJp: "和菓子体験", value: "練り切り「花火」など季節の和菓子と外国人向け茶道手ほどき" },
-  { label: "Booking", labelJp: "予約案内", value: "完全事前予約制・プライベートセッション" },
+  { label: "Studio", labelJp: "工房名", value: "清水焼 陶芸工房 洛山" },
+  { label: "Master", labelJp: "指導", value: "京都府伝統工芸士・伝統窯元職人" },
+  { label: "Price", labelJp: "料金", value: "90分体験 6,500円（焼成・海外発送代込）" },
+  { label: "Languages", labelJp: "対応言語", value: "日本語・英語（英語ガイド常駐）" },
+  { label: "Access", labelJp: "アクセス", value: "京都市東山区清水（清水寺徒歩5分）" },
+  { label: "Booking", labelJp: "予約案内", value: "要事前Web予約・カード決済対応" },
 ];
 
-export const SAMPLE_SOURCE_POST = `外国人向け茶道体験と和菓子作り体験を学ぶために
-はるばる香川から大阪までお越しくださった
-茶道動画講座受講生様。パワフル！
-しかも別にこちらは公に募集もしておりませんが
-熱烈なメッセージをいただいて開催の運びとなりました。
-本日和菓子作り体験をしていただいたのは
-練り切り「花火」。
-夜空でパッと開く花火に見えるように
-夜空のようなガラスのお皿にのせました🌌`;
+export const SAMPLE_SOURCE_POST = `京都・東山の伝統窯元で、清水焼のろくろ体験をしてみませんか。創業120年の工房で職人が丁寧にお教えします。所要時間 約90分／料金 ¥6,500（海外配送可）`;
 
 export const RECENT_CAMPAIGNS: CampaignSummary[] = [
   {
-    id: "c-301",
-    titleJp: "海外富裕層向け 本格茶道＆和菓子体験キャンペーン",
-    titleEn: "Authentic Tea Ceremony & Wagashi Masterclass for High-Net-Worth Visitors",
+    id: "c-201",
+    titleJp: "清水焼 陶芸手ひねり体験キャンペーン",
+    titleEn: "Kiyomizu Pottery Craft Experience",
     target: "china",
     status: "completed",
-    date: "2026-07-25",
+    date: "2026-07-22",
     evidenceCount: 5,
   },
   {
-    id: "c-302",
-    titleJp: "裏千家茶道＆伝統練り切り和菓子ワークショップ",
-    titleEn: "Urasenke Tea Ceremony & Nerikiri Wagashi Workshop",
+    id: "c-202",
+    titleJp: "京友禅 伝統着物染色ワークショップ",
+    titleEn: "Kyoto Yuzen Silk Dyeing Workshop",
     target: "singapore",
     status: "completed",
-    date: "2026-07-20",
+    date: "2026-07-18",
     evidenceCount: 4,
+  },
+  {
+    id: "c-203",
+    titleJp: "西陣織 帯織り体験特集",
+    titleEn: "Nishijin Textile Weaving Feature",
+    target: "china",
+    status: "incomplete",
+    date: "2026-07-15",
+    evidenceCount: 2,
   },
 ];
 
 export const ACTIVITY: ActivityEntry[] = [
-  { id: "a1", titleJp: "茶道＆和菓子体験の証拠レポートを生成", time: "1時間前", stage: "Evidence Report" },
-  { id: "a2", titleJp: "5件のライブ市場証拠を取得（富裕層VIPニーズ）", time: "1時間前", stage: "Live Research" },
-  { id: "a3", titleJp: "RedNote 向け和菓子＆茶道検索を計画", time: "本日", stage: "Query Planning" },
-  { id: "a4", titleJp: "服部佳奈様のプロフィールと事実を抽出", time: "本日", stage: "Trusted Facts" },
+  { id: "a1", titleJp: "清水焼陶芸体験の証拠レポートを生成", time: "2時間前", stage: "Evidence Report" },
+  { id: "a2", titleJp: "5件のライブ市場証拠を取得（陶芸体験ニーズ）", time: "2時間前", stage: "Live Research" },
+  { id: "a3", titleJp: "RedNote 向け陶芸検索を計画", time: "昨日", stage: "Query Planning" },
+  { id: "a4", titleJp: "清水焼工房のプロフィールと事実を抽出", time: "3日前", stage: "Trusted Facts" },
 ];
 
 export const PIPELINE_STAGES: PipelineStage[] = [
@@ -115,21 +116,21 @@ export const PIPELINE_STAGES: PipelineStage[] = [
     nameJp: "信頼できる事実の抽出と検証",
     nameEn: "Extract & validate Trusted Facts",
     status: "completed",
-    logs: ["服部佳奈様（裏千家準教授・全国通訳案内士）のプロフィール事実を抽出", "実績・教養内容・予約URLを検証済み"],
+    logs: ["プロフィール事実を抽出", "実績・教養内容・予約URLを検証済み"],
   },
   {
     id: "s2",
     nameJp: "検索クエリの計画",
     nameEn: "Plan target-specific queries",
     status: "completed",
-    logs: ["海外富裕層向け「茶道体験」「和菓子作り」「練り切り」で6クエリを生成", "個人情報は保護済み"],
+    logs: ["ターゲット向け検索クエリを生成", "個人情報は保護済み"],
   },
   {
     id: "s3",
     nameJp: "市場エビデンスの収集",
     nameEn: "Search current market evidence",
     status: "running",
-    logs: ["RedNote MCP に接続中", "高級日本文化体験・和菓子体験の保存数上位投稿を分析中…"],
+    logs: ["RedNote MCP に接続中", "保存数上位投稿を分析中…"],
   },
   {
     id: "s4",
@@ -151,25 +152,13 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
   {
     id: "e1",
     provider: "RedNote",
-    title: "大阪·京都 顶级茶道与日式和饰体验🍵 练切花火美翻了",
+    title: "京都清水烧 陶艺捏陶体验小红书爆款",
     url: "rednote://note/9921011",
     excerpt:
-      "由裏千家准教授亲自指导，在精致玻璃盘上制作「花火」练切和菓子。高净值游客对私享文化体验与通译引导的需求极高。",
+      "将拉胚完成品放在第一张图，附带预约指引的笔记保存率极高。",
     publishedAt: "2026-07-22",
     retrievedAt: "2026-07-25 14:00 JST",
     engagement: { saves: 4210, likes: 9800, comments: 340 },
-    kind: "evidence",
-  },
-  {
-    id: "e2",
-    provider: "RedNote",
-    title: "日本高端文化体验推介：茶道与和菓子私享课",
-    url: "rednote://note/8812040",
-    excerpt:
-      "突出「英語通訳」「VIP接待経験」「裏千家準教授」等专业资质，能大幅提升富裕层家庭与商务客的预约信任度。",
-    publishedAt: "2026-07-18",
-    retrievedAt: "2026-07-25 14:00 JST",
-    engagement: { saves: 3150, likes: 7200, comments: 215 },
     kind: "evidence",
   },
 ];
@@ -178,80 +167,11 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   {
     dimensionJp: "想定読者のニーズ",
     dimensionEn: "Audience needs",
-    source: "受講生向け：動画講座の熱量と練り切り「花火」の報告",
-    target: "海外富裕層VIP：裏千家準教授による完全私享の本格茶道＆和菓子体験",
-  },
-  {
-    dimensionJp: "冒頭のフック",
-    dimensionEn: "Opening hook",
-    source: "「外国人向け茶道体験と和菓子作り体験を学ぶために…」",
-    target: "夜空に咲く花火練り切りと本格裏千家茶道の美しく洗練されたビジュアル",
-  },
-  {
-    dimensionJp: "情報の順序",
-    dimensionEn: "Information order",
-    source: "エピソード → 練り切り花火 → 硝子皿演出",
-    target: "VIP文化体験価値 → 裏千家準教授・英語ガイド資格 → 季節の練り切り体験 → 予約誘導",
+    source: "受講生向け報告",
+    target: "海外個人旅行者：予約のしやすさと体験価値",
   },
 ];
 
-export const LOCALIZED_FIELDS: LocalizedField[] = [
-  {
-    key: "headline",
-    labelJp: "タイトル",
-    labelEn: "Headline",
-    value: "在关西私享日本顶级茶道与「花火」和菓子体验 🍵✨",
-    meaningCheckJp:
-      "（日本語意味チェック）関西で日本の最高峰茶道と「花火」和菓子体験をプライベートに楽しむ",
-    factRefs: ["裏千家準教授", "和菓子体験"],
-    signalRefs: ["富裕層向け私享体験の訴求"],
-  },
-  {
-    key: "caption",
-    labelJp: "本文",
-    labelEn: "Caption",
-    value:
-      "由裏千家准教授、国家级英语通译引导士 服部佳奈 (KANA HATTORI) 主理。为海外VIP宾客提供深度生动的和之教养与茶道、练切和菓子体验。夏日特别呈献：夜空玻璃盘上的「花火」练切和菓子。完全预约制，专属私人席位。",
-    meaningCheckJp:
-      "（日本語意味チェック）裏千家準教授・全国通訳案内士 服部佳奈が主理。海外VIP賓客へ深遠で生きた和の教養と茶道、練り切り和菓子体験をお届け。夏の特別演出：夜空のようなガラス皿にのせた「花火」練り切り。完全予約制プライベート席。",
-    factRefs: ["主宰", "実績", "和菓子体験", "予約案内"],
-    signalRefs: ["専門資格とVIPおもてなし実績の提示"],
-  },
-  {
-    key: "cta",
-    labelJp: "予約 CTA",
-    labelEn: "Booking CTA",
-    value: "点击链接，预约服部佳奈主理的私享茶道＆和菓子体验 →",
-    meaningCheckJp: "（日本語意味チェック）リンクをクリックして、服部佳奈主理のプライベート茶道＆和菓子体験を予約する →",
-    factRefs: [],
-    signalRefs: ["明確なVIP予約導線"],
-  },
-];
-
-export const HASHTAGS = [
-  "#日本茶道",
-  "#和菓子体验",
-  "#练切",
-  "#京都私享",
-  "#大阪旅行",
-  "#日本文化体验",
-  "#服部佳奈",
-];
-
-export const CAROUSEL_SLIDES = [
-  {
-    image: IMAGES.slides[0],
-    overlayTitle: "裏千家準教授が贈る 本格茶道体験",
-    overlaySub: "KANA HATTORI · 英語全国通訳案内士",
-  },
-  {
-    image: IMAGES.slides[1],
-    overlayTitle: "夜空に開く 練り切り「花火」",
-    overlaySub: "硝子皿に美しくのせた季節の和菓子づくり",
-  },
-  {
-    image: IMAGES.slides[2],
-    overlayTitle: "海外VIP向け 完全プライベートセッション",
-    overlaySub: "本質的な和の教養とおもてなし · 完全予約制",
-  },
-];
+export const LOCALIZED_FIELDS: LocalizedField[] = [];
+export const HASHTAGS = [];
+export const CAROUSEL_SLIDES = [];
