@@ -28,6 +28,8 @@ export async function POST(req: NextRequest) {
         business: body.business,
         sourceCopyJa: body.sourceCopyJa,
         bookingUrl: body.bookingUrl,
+        imageUrl: body.imageUrl,
+        imageUrls: body.imageUrls,
       });
       return NextResponse.json({ ok: true, pack });
     }
@@ -46,6 +48,8 @@ export async function POST(req: NextRequest) {
             business: body.business,
             sourceCopyJa: body.sourceCopyJa,
             bookingUrl: body.bookingUrl,
+            imageUrl: body.imageUrl,
+            imageUrls: body.imageUrls,
             onStep: (event) => sendEvent({ type: "step", ...event }),
           });
 

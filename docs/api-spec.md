@@ -55,6 +55,8 @@ Content-Type: application/json
 | `business.trustedFacts` | `string[]` | Optional | List of confirmed business facts (prices, policies, duration) |
 | `sourceCopyJa` | `string` | **Yes** | Original Japanese promotional text |
 | `bookingUrl` | `string` | **Yes** | Valid booking link |
+| `imageUrl` | `string` | Optional | Image URL or base64 data URI for **Qwen-VL** vision analysis |
+| `imageUrls` | `string[]` | Optional | Array of Image URLs or base64 data URIs for **Qwen-VL** vision analysis |
 
 ---
 
@@ -206,6 +208,8 @@ export interface LocalizeApiRequest {
   business: BusinessProfilePayload;
   sourceCopyJa: string;
   bookingUrl: string;
+  imageUrl?: string;
+  imageUrls?: string[];
 }
 
 export interface LocalizedCopy {

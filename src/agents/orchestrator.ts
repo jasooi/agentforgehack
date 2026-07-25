@@ -1,6 +1,7 @@
 import { runResearch } from "./research-agent";
 import { runLocalize } from "./localize-agent";
 import { runGuardian } from "./guardian-agent";
+import { runVisionAnalysis } from "./vision-agent";
 import { CampaignPack, type CampaignTarget } from "@/lib/schema";
 
 export interface BuildInput {
@@ -14,6 +15,8 @@ export interface BuildInput {
   };
   sourceCopyJa: string;
   bookingUrl: string;
+  imageUrl?: string;
+  imageUrls?: string[];
   onStep?: (e: any) => void;
 }
 
@@ -23,12 +26,59 @@ export async function buildCampaignPack(input: BuildInput) {
     business.hours ? `, hours: ${business.hours}` : ""
   }`;
 
+  const imagesToAnalyze: string[] = [];
+  if (input.imageUrl && input.imageUrl.trim()) imagesToAnalyze.push(input.imageUrl.trim());
+  if (Array.isArray(input.imageUrls)) {
+    for (const url of input.imageUrls) {
+      if (url && url.trim() && !imagesToAnalyze.includes(url.trim())) {
+        imagesToAnalyze.push(url.trim());
+      }
+    }
+  }
+
+  const visualFactsExtracted: string[] = [];
+
+  // 0) Vision Analysis Loop (Qwen-VL)
+  if (imagesToAnalyze.length > 0) {
+    input.onStep?.({
+      agent: "Agent 0: Qwen-VL Vision Agent",
+      phase: "vision",
+      status: "start",
+      message: `Analyzing ${imagesToAnalyze.length} image(s) using Qwen-VL to extract visible facts...`,
+    });
+
+    for (let i = 0; i < imagesToAnalyze.length; i++) {
+      const url = imagesToAnalyze[i];
+      input.onStep?.({
+        agent: "Agent 0: Qwen-VL Vision Agent",
+        phase: "vision",
+        status: "analyzing",
+        message: `Reading image ${i + 1}/${imagesToAnalyze.length} via Qwen-VL...`,
+      });
+
+      const facts = await runVisionAnalysis(url);
+      for (const fact of facts) {
+        const formatted = `Visual Fact (from image ${i + 1}): ${fact}`;
+        visualFactsExtracted.push(formatted);
+      }
+    }
+
+    input.onStep?.({
+      agent: "Agent 0: Qwen-VL Vision Agent",
+      phase: "vision",
+      status: "done",
+      message: `Vision analysis complete. Extracted ${visualFactsExtracted.length} fact(s) from image(s).`,
+      factsCount: visualFactsExtracted.length,
+    });
+  }
+
   const trustedFacts = [
     `Name: ${business.name}`,
     `Category: ${business.category}`,
     `Location: ${business.location}`,
     ...(business.hours ? [`Hours: ${business.hours}`] : []),
     ...business.trustedFacts,
+    ...visualFactsExtracted,
     `Booking URL: ${input.bookingUrl}`,
   ];
 

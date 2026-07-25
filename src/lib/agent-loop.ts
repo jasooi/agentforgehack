@@ -70,13 +70,17 @@ export async function runAgent(
 
     // Otherwise run every requested tool and feed results back.
     for (const call of msg.tool_calls) {
-      const name = call.function.name;
+      if (call.type !== "function") continue;
+      const fnCall = (call as any).function;
+      const name = fnCall?.name;
+      if (!name) continue;
       let args: any = {};
       try {
-        args = JSON.parse(call.function.arguments || "{}");
+        args = JSON.parse(fnCall.arguments || "{}");
       } catch {
         /* leave args empty on malformed json */
       }
+
 
       const impl = cfg.toolImpls?.[name];
       let result: unknown;
