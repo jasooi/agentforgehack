@@ -31,17 +31,17 @@ export function BusinessProfileCard() {
             <h3 className="font-jp text-xl font-bold text-ink">{p.name}</h3>
             {p.fictional && (
               <Badge className="border-amber-200 bg-amber-50 text-amber-700">
-                <AlertTriangleIcon className="h-3 w-3" /> デモ用の架空店舗
+                <AlertTriangleIcon className="h-3 w-3" /> Demo Business Profile
               </Badge>
             )}
           </div>
           <p className="mt-0.5 text-xs font-medium uppercase tracking-widest text-ink/40">
-            {p.nameEn} · {p.categoryEn}
+            {p.categoryEn}
           </p>
         </div>
         <Button variant="outline" size="sm" className="shrink-0">
           <PencilIcon className="h-3.5 w-3.5" />
-          編集
+          Edit Profile
         </Button>
       </div>
 
@@ -56,7 +56,7 @@ export function BusinessProfileCard() {
 
       <div className="mt-5 border-t border-black/[0.06] pt-4">
         <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-ink/40">
-          信頼できる事実 · Trusted Facts
+          Trusted Facts
         </p>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
           {TRUSTED_FACTS.map((f) => (
@@ -77,7 +77,7 @@ export function BusinessProfileCard() {
         className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-crimson hover:underline"
       >
         <ExternalLinkIcon className="h-3.5 w-3.5" />
-        予約URL
+        Booking URL
       </a>
     </Card>
   );
@@ -85,21 +85,21 @@ export function BusinessProfileCard() {
 
 const STATUS_META: Record<
   CampaignSummary["status"],
-  { tone: string; jp: string; icon: React.ElementType }
+  { tone: string; label: string; icon: React.ElementType }
 > = {
   completed: {
     tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    jp: "生成完了",
+    label: "Completed",
     icon: CheckCircle2Icon,
   },
   incomplete: {
     tone: "bg-amber-50 text-amber-700 border-amber-200",
-    jp: "調査未完了",
+    label: "Research Incomplete",
     icon: AlertTriangleIcon,
   },
   draft: {
     tone: "bg-black/[0.04] text-ink/70 border-black/[0.06]",
-    jp: "下書き",
+    label: "Draft",
     icon: ClockIcon,
   },
 };
@@ -125,13 +125,13 @@ export function CampaignCard({
           </p>
           <p className="text-xs text-ink/50">
             {target.marketJp} → {target.platform} · {campaign.evidenceCount}{" "}
-            件の証拠
+            evidence items
           </p>
         </div>
         <div className="flex flex-col items-end gap-1.5">
           <Badge className={meta.tone}>
             <Icon className="h-3 w-3" />
-            {meta.jp}
+            {meta.label}
           </Badge>
           <span className="text-xs text-ink/40">{campaign.date}</span>
         </div>
@@ -146,7 +146,7 @@ export function ActivityTimeline({
   return (
     <Card className="p-6 shadow-card">
       <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-ink/40">
-        アクティビティ · Activity
+        Activity Log
       </p>
       <ol className="relative space-y-5 border-l border-black/[0.08] pl-5">
         {entries.map((e, i) => (

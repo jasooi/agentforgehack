@@ -15,26 +15,22 @@ import type { PipelineStage, StageStatus } from "@/lib/types";
 
 const STATUS_META: Record<
   StageStatus,
-  { tone: string; jp: string; en: string }
+  { tone: string; en: string }
 > = {
   completed: {
     tone: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    jp: "完了",
     en: "Completed",
   },
   running: {
     tone: "bg-crimson-soft text-crimson border-crimson/20",
-    jp: "実行中",
     en: "Running",
   },
   pending: {
     tone: "bg-black/[0.04] text-ink/70 border-black/[0.06]",
-    jp: "待機中",
     en: "Waiting",
   },
   failed: {
     tone: "bg-amber-50 text-amber-700 border-amber-200",
-    jp: "失敗",
     en: "Failed",
   },
 };
@@ -90,9 +86,6 @@ export function AgentCard({
               <h3 className="font-jp text-sm font-semibold text-ink">
                 {stage.nameEn || stage.nameJp}
               </h3>
-              <p className="text-[11px] uppercase tracking-wider text-ink/40">
-                {stage.nameJp}
-              </p>
             </div>
           </div>
           <StatusBadge status={stage.status} />

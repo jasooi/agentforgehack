@@ -16,6 +16,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useLanguage } from "@/lib/i18n";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -23,6 +24,8 @@ const fadeUp = {
 };
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative isolate overflow-hidden">
       <div className="pointer-events-none absolute right-[-15%] top-[-18%] -z-10 h-[560px] w-[560px] rounded-full bg-[#FFD9BC] blur-3xl" />
@@ -36,35 +39,36 @@ export function HeroSection() {
         >
           <Badge className="mb-5 border-crimson/20 bg-crimson-soft text-crimson">
             <SparklesIcon className="h-3.5 w-3.5" />
-            Inbound Tourism &amp; Cultural Craft AI
+            {t("hero.badge")}
           </Badge>
           <h1 className="font-jp text-4xl font-bold leading-[1.2] tracking-tight text-ink md:text-5xl">
-            Transform Japanese Posts into
+            {t("hero.title1")}
             <br />
-            Market-Native <span className="text-crimson">Campaigns</span>.
+            {t("hero.title2")}{" "}
+            <span className="text-crimson">{t("hero.title3")}</span>
           </h1>
           <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-            Evidence-backed, market-specific localization
+            {t("hero.tagline")}
           </p>
           <p className="mt-5 max-w-md text-base leading-relaxed text-ink/70">
-            Bridge cultural context gaps using Qwen-VL vision analysis and live market research. Generate platform-optimized campaigns while preserving core business facts.
+            {t("hero.desc")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/dashboard">
               <Button size="lg">
-                Explore Dashboard
+                {t("hero.btnDashboard")}
                 <ArrowRightIcon className="h-4 w-4" />
               </Button>
             </Link>
             <Link href="/campaign/new">
               <Button size="lg" variant="outline">
-                Create Campaign
+                {t("hero.btnCreate")}
               </Button>
             </Link>
           </div>
           <div className="mt-6 flex items-center gap-2 text-xs text-ink/50">
             <CheckCircle2Icon className="h-4 w-4 text-emerald-600" />
-            Supports China (RedNote / 小红书) &amp; Singapore (Instagram)
+            {t("hero.supportNote")}
           </div>
         </motion.div>
 
@@ -78,29 +82,29 @@ export function HeroSection() {
             <div className="flex items-center justify-between border-b border-black/[0.06] px-6 py-4">
               <div>
                 <p className="font-jp text-sm font-bold text-ink">
-                  Kyoto Indigo Craft Studio
+                  {t("hero.mockupTitle")}
                 </p>
                 <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ink/40">
-                  China → RedNote Campaign
+                  {t("hero.mockupTarget")}
                 </p>
               </div>
               <Badge className="border-emerald-200 bg-emerald-50 text-emerald-700">
-                <CheckCircle2Icon className="h-3 w-3" /> Completed
+                <CheckCircle2Icon className="h-3 w-3" /> {t("hero.mockupStatus")}
               </Badge>
             </div>
             <CardContent className="space-y-4 p-6">
               <div className="rounded-xl border border-crimson/15 bg-crimson-soft/60 p-4">
                 <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-crimson">
-                  Localized opening hook
+                  {t("hero.mockupOpeningHook")}
                 </p>
                 <p className="mt-2 text-base font-semibold leading-relaxed text-ink">
-                  在京都町屋，亲手染出属于你的靛蓝手巾
+                  {t("hero.mockupHookText")}
                 </p>
               </div>
               {[
-                { label: "Verified Ground Truth Facts", meta: "8 facts verified", pct: 100 },
-                { label: "Live Market Research", meta: "5 evidence items", pct: 100 },
-                { label: "Fact-Check & Grounding Audit", meta: "Ready to download", pct: 100 },
+                { label: t("hero.mockupRow1"), meta: "8 facts verified", pct: 100 },
+                { label: t("hero.mockupRow2"), meta: "5 evidence items", pct: 100 },
+                { label: t("hero.mockupRow3"), meta: "Ready to download", pct: 100 },
               ].map((row, i) => (
                 <div key={row.label}>
                   <div className="mb-1.5 flex justify-between text-xs text-ink/60">
@@ -125,39 +129,41 @@ export function HeroSection() {
   );
 }
 
-const FEATURES = [
-  {
-    icon: SearchIcon,
-    en: "Live Market Research",
-    body: "Executes real-time research using RedNote MCP & Tavily Web Search. Collects live engagement signals before synthesizing copy.",
-  },
-  {
-    icon: LanguagesIcon,
-    en: "Evidence-Backed Localization",
-    body: "Re-engineers opening hooks, value propositions, CTAs, and visual specs for target platforms while preserving ground truth facts.",
-  },
-  {
-    icon: PackageIcon,
-    en: "Downloadable Campaign Pack",
-    body: "Exports complete market copy, evidence reports, AI campaign posters, and structured JSON bundles ready for deployment.",
-  },
-];
-
 export function FeatureCards() {
+  const { t } = useLanguage();
+
+  const FEATURES = [
+    {
+      icon: SearchIcon,
+      title: t("feature1.title"),
+      body: t("feature1.body"),
+    },
+    {
+      icon: LanguagesIcon,
+      title: t("feature2.title"),
+      body: t("feature2.body"),
+    },
+    {
+      icon: PackageIcon,
+      title: t("feature3.title"),
+      body: t("feature3.body"),
+    },
+  ];
+
   return (
     <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="text-center">
         <h2 className="font-jp text-2xl font-bold tracking-tight text-ink md:text-3xl">
-          Beyond Literal Translation
+          {t("features.title")}
         </h2>
         <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-          Market-Native Adaptation Pipeline
+          {t("features.subtitle")}
         </p>
       </div>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
         {FEATURES.map((f, i) => (
           <motion.div
-            key={f.en}
+            key={i}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
@@ -168,7 +174,7 @@ export function FeatureCards() {
                 <f.icon className="h-6 w-6" />
               </span>
               <h3 className="mt-5 font-jp text-xl font-semibold text-ink">
-                {f.en}
+                {f.title}
               </h3>
               <p className="mt-4 text-sm leading-relaxed text-ink/70">
                 {f.body}
@@ -181,30 +187,32 @@ export function FeatureCards() {
   );
 }
 
-const PIPELINE = [
-  { icon: FileTextIcon, en: "Source Copy" },
-  { icon: SearchIcon, en: "Vision & Research" },
-  { icon: LanguagesIcon, en: "Localization" },
-  { icon: GlobeIcon, en: "AI Poster Studio" },
-  { icon: CheckCircle2Icon, en: "Fact Audit" },
-  { icon: PackageIcon, en: "Campaign Bundle" },
-];
-
 export function WorkflowDiagram() {
+  const { t } = useLanguage();
+
+  const PIPELINE = [
+    { icon: FileTextIcon, label: t("step1") },
+    { icon: SearchIcon, label: t("step2") },
+    { icon: LanguagesIcon, label: t("step3") },
+    { icon: GlobeIcon, label: t("step4") },
+    { icon: CheckCircle2Icon, label: t("step5") },
+    { icon: PackageIcon, label: t("step6") },
+  ];
+
   return (
     <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <Card className="p-8 shadow-card">
         <div className="text-center">
           <h2 className="font-jp text-2xl font-bold tracking-tight text-ink md:text-3xl">
-            Multi-Agent Swarm Workflow
+            {t("workflow.title")}
           </h2>
           <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-            The bounded agent pipeline
+            {t("workflow.subtitle")}
           </p>
         </div>
         <div className="mt-10 flex flex-col items-stretch gap-3 md:flex-row md:items-center">
           {PIPELINE.map((step, i) => (
-            <React.Fragment key={step.en}>
+            <React.Fragment key={i}>
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -216,7 +224,7 @@ export function WorkflowDiagram() {
                   <step.icon className="h-4 w-4" />
                 </span>
                 <span className="text-[11px] font-bold uppercase tracking-wider text-ink/80">
-                  {step.en}
+                  {step.label}
                 </span>
               </motion.div>
               {i < PIPELINE.length - 1 && (
@@ -231,13 +239,15 @@ export function WorkflowDiagram() {
 }
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="border-t border-black/[0.06] bg-canvas">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-ink/50 sm:flex-row sm:px-6">
         <span className="font-jp">
-          Visitor Campaign Localizer · Market-Specific Agent Swarm
+          {t("footer.brand")}
         </span>
-        <span className="text-xs">Powered by AI &amp; Qwen-VL</span>
+        <span className="text-xs">{t("footer.powered")}</span>
       </div>
     </footer>
   );
