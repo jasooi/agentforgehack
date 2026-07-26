@@ -43,6 +43,17 @@ export const CAMPAIGN_TARGETS: CampaignTarget[] = [
     research: "Tavily Web Search",
     accent: "#2B4C6F",
   },
+  {
+    key: "india",
+    market: "India Market",
+    marketJp: "India Market",
+    platform: "Instagram & WhatsApp",
+    platformJp: "Instagram & WhatsApp",
+    language: "English / Hinglish",
+    languageJp: "English / Hinglish",
+    research: "Tavily Web Search",
+    accent: "#FF9933",
+  },
 ];
 
 export const BUSINESS_PROFILE: BusinessProfile = {
@@ -96,10 +107,10 @@ export const RECENT_CAMPAIGNS: CampaignSummary[] = [
     id: "c-203",
     titleJp: "Nishijin Textile Weaving Feature",
     titleEn: "Nishijin Textile Weaving Feature",
-    target: "china",
-    status: "incomplete",
+    target: "india",
+    status: "completed",
     date: "2026-07-15",
-    evidenceCount: 2,
+    evidenceCount: 3,
   },
 ];
 

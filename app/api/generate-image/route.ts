@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { buildPosterPrompt } from "@/lib/prompts";
 
 export const maxDuration = 60;
 export const runtime = "nodejs";
@@ -17,11 +18,13 @@ export async function POST(req: NextRequest) {
     const aspectRatio = body.aspectRatio || "1:1";
     const target = body.target || "singapore-instagram";
 
-    // Build creative image prompt
-    const prompt = `An aesthetic high-quality social media promotional poster for ${target}. ` +
-      `Subject: ${focusHint}. ` +
-      `Featured Text Headline: "${headline}" ${subhead ? `(${subhead})` : ""}. ` +
-      `Style: Authentic Japanese aesthetic, elegant lighting, professional Kyoto travel photography, vertical composition.`;
+    // Build creative image prompt using centralized prompt builder
+    const prompt = buildPosterPrompt({
+      headline,
+      subhead,
+      focusHint,
+      target,
+    });
 
     const dashscopeKey = process.env.DASHSCOPE_API_KEY;
     const openaiKey = process.env.OPENAI_API_KEY;

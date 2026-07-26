@@ -130,8 +130,14 @@ export default function CampaignNewPage() {
 
     const imageUrls = images.map((i) => i.url);
 
+    const targetMap: Record<TargetKey, string> = {
+      china: "china-rednote",
+      singapore: "singapore-instagram",
+      india: "india-instagram",
+    };
+
     const payload = {
-      target: target === "china" ? "china-rednote" : "singapore-instagram",
+      target: targetMap[target] || "china-rednote",
       business: {
         name: businessName,
         category,
@@ -310,7 +316,7 @@ export default function CampaignNewPage() {
                 </p>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-3">
                 {CAMPAIGN_TARGETS.map((t) => {
                   const selected = target === t.key;
                   return (
@@ -318,26 +324,26 @@ export default function CampaignNewPage() {
                       type="button"
                       key={t.key}
                       onClick={() => setTarget(t.key)}
-                      className={`relative rounded-2xl border p-5 text-left outline-none transition-all focus-visible:ring-4 focus-visible:ring-crimson/15 ${
+                      className={`relative rounded-2xl border p-4 text-left outline-none transition-all focus-visible:ring-4 focus-visible:ring-crimson/15 ${
                         selected
                           ? "border-crimson bg-crimson-soft/50 shadow-lift"
                           : "border-black/[0.08] bg-white hover:border-crimson/25"
                       }`}
                     >
                       {selected && (
-                        <CheckCircle2Icon className="absolute right-3 top-3 h-4 w-4 text-crimson" />
+                        <CheckCircle2Icon className="absolute right-2.5 top-2.5 h-4 w-4 text-crimson" />
                       )}
                       <span
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold text-white"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold text-white mb-2"
                         style={{ backgroundColor: t.accent }}
                       >
                         {t.platform.slice(0, 2)}
                       </span>
-                      <p className="mt-3 font-jp text-sm font-semibold text-ink">
-                        {t.market} → {t.platform}
+                      <p className="font-jp text-xs font-semibold text-ink leading-tight">
+                        {t.market}
                       </p>
-                      <p className="mt-0.5 text-xs text-ink/50">
-                        Language: {t.language}
+                      <p className="mt-0.5 text-[10px] text-ink/60 font-medium">
+                        {t.platform}
                       </p>
                     </button>
                   );

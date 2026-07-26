@@ -1,10 +1,10 @@
 import { client } from "@/lib/llm";
+import { VISION_PROMPTS } from "@/lib/prompts";
 
 /**
  * AGENT 0 — Qwen-VL Vision Analysis.
  * Analyzes uploaded promotional images to extract visible facts, text,
- * prices, and key subject details. Extracted details contribute directly
- * to the Trusted Facts used by Agent 2 (Localizer) and audited by Agent 3 (Guardian).
+ * prices, and key subject details using centralized VISION_PROMPTS.
  */
 export async function runVisionAnalysis(imageUrl: string): Promise<string[]> {
   if (!imageUrl || !imageUrl.trim()) return [];
@@ -26,16 +26,13 @@ export async function runVisionAnalysis(imageUrl: string): Promise<string[]> {
       messages: [
         {
           role: "system",
-          content:
-            "You are a Vision-Language AI analyzing Japanese tourism and craft marketing images. " +
-            "Extract distinct, factual details visible in the image (Japanese/English text, prices, equipment/tools, atmosphere, subject matter). " +
-            "Return ONLY a JSON array of concise factual strings. Example: [\"Visible text: 清水焼 陶芸体験\", \"Shows hand-building clay cup on wooden workbench\", \"Finished pottery glazed in blue and white\"].",
+          content: VISION_PROMPTS.system,
         },
         {
           role: "user",
           content: [
             { type: "image_url", image_url: { url: imageUrl } },
-            { type: "text", text: "Analyze this promotional image and extract all visible facts, Japanese text, and experience details." },
+            { type: "text", text: VISION_PROMPTS.userText },
           ] as any,
         },
       ],

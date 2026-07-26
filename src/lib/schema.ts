@@ -23,8 +23,12 @@ export const SourcePost = z.object({
 });
 export type SourcePost = z.infer<typeof SourcePost>;
 
-// Campaign Target — fixed market + platform pairing (MVP scope).
-export const CampaignTarget = z.enum(["china-rednote", "singapore-instagram"]);
+// Campaign Target — fixed market + platform pairing.
+export const CampaignTarget = z.enum([
+  "china-rednote",
+  "singapore-instagram",
+  "india-instagram",
+]);
 export type CampaignTarget = z.infer<typeof CampaignTarget>;
 
 // Market Evidence — a live-retrieved item, keeps its link + retrieval time.
@@ -51,9 +55,7 @@ export const EvidenceReport = z.object({
 });
 export type EvidenceReport = z.infer<typeof EvidenceReport>;
 
-// Campaign Visual — a market-specific composition spec derived from the Source
-// Post image. Note: spec only. It never invents what the image depicts; FE
-// renders text/layout over the real image per platform aspect ratio.
+// Campaign Visual — a market-specific composition spec derived from the Source Post image.
 export const CampaignVisualSpec = z.object({
   aspectRatio: z.string(), // "3:4" RedNote, "1:1" Instagram
   headline: z.string(),

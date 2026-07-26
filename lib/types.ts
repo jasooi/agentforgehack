@@ -1,4 +1,4 @@
-export type TargetKey = "china" | "singapore";
+export type TargetKey = "china" | "singapore" | "india";
 
 export interface CampaignTarget {
   key: TargetKey;
