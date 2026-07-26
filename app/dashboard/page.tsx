@@ -17,16 +17,16 @@ export default function DashboardPage() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-jp text-2xl font-bold tracking-tight text-ink md:text-3xl">
-              ダッシュボード
+              Dashboard
             </h1>
             <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-              Your campaigns overview
+              Your Campaigns &amp; Business Overview
             </p>
           </div>
           <Link href="/campaign/new">
             <Button>
               <PlusIcon className="h-4 w-4" />
-              新規キャンペーン
+              New Campaign
             </Button>
           </Link>
         </div>
@@ -38,10 +38,10 @@ export default function DashboardPage() {
             <section>
               <div className="mb-4">
                 <h2 className="font-jp text-lg font-bold text-ink">
-                  最近のキャンペーン
+                  Recent Campaigns
                 </h2>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-                  Recent campaigns
+                  Past localized campaigns
                 </p>
               </div>
               <div className="space-y-3">

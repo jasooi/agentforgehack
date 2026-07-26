@@ -36,37 +36,35 @@ export function HeroSection() {
         >
           <Badge className="mb-5 border-crimson/20 bg-crimson-soft text-crimson">
             <SparklesIcon className="h-3.5 w-3.5" />
-            訪日インバウンド向け · Inbound Tourism
+            Inbound Tourism &amp; Cultural Craft AI
           </Badge>
           <h1 className="font-jp text-4xl font-bold leading-[1.2] tracking-tight text-ink md:text-5xl">
-            日本語の投稿を、
+            Transform Japanese Posts into
             <br />
-            海外市場で選ばれる
-            <span className="text-crimson">キャンペーン</span>へ。
+            Market-Native <span className="text-crimson">Campaigns</span>.
           </h1>
           <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
             Evidence-backed, market-specific localization
           </p>
           <p className="mt-5 max-w-md text-base leading-relaxed text-ink/70">
-            翻訳では届かない文化的文脈を補い、市場ごとのライブ調査に基づいて、
-            プラットフォーム最適化されたキャンペーンを生成します。ビジネスの事実は変えません。
+            Bridge cultural context gaps using Qwen-VL vision analysis and live market research. Generate platform-optimized campaigns while preserving core business facts.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/dashboard">
               <Button size="lg">
-                デモを始める
+                Explore Dashboard
                 <ArrowRightIcon className="h-4 w-4" />
               </Button>
             </Link>
             <Link href="/campaign/new">
               <Button size="lg" variant="outline">
-                キャンペーンを作成
+                Create Campaign
               </Button>
             </Link>
           </div>
           <div className="mt-6 flex items-center gap-2 text-xs text-ink/50">
             <CheckCircle2Icon className="h-4 w-4 text-emerald-600" />
-            中国 → RedNote ／ シンガポール → Instagram の2市場に対応
+            Supports China (RedNote / 小红书) &amp; Singapore (Instagram)
           </div>
         </motion.div>
 
@@ -80,14 +78,14 @@ export function HeroSection() {
             <div className="flex items-center justify-between border-b border-black/[0.06] px-6 py-4">
               <div>
                 <p className="font-jp text-sm font-bold text-ink">
-                  桜藍工房 · Kyoto
+                  Kyoto Indigo Craft Studio
                 </p>
                 <p className="mt-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-ink/40">
                   China → RedNote Campaign
                 </p>
               </div>
               <Badge className="border-emerald-200 bg-emerald-50 text-emerald-700">
-                <CheckCircle2Icon className="h-3 w-3" /> 生成完了
+                <CheckCircle2Icon className="h-3 w-3" /> Completed
               </Badge>
             </div>
             <CardContent className="space-y-4 p-6">
@@ -100,13 +98,13 @@ export function HeroSection() {
                 </p>
               </div>
               {[
-                { jp: "信頼できる事実の検証", meta: "8 facts verified", pct: 100 },
-                { jp: "ライブ市場調査", meta: "5 evidence items", pct: 100 },
-                { jp: "根拠チェック", meta: "Ready to download", pct: 100 },
+                { label: "Verified Ground Truth Facts", meta: "8 facts verified", pct: 100 },
+                { label: "Live Market Research", meta: "5 evidence items", pct: 100 },
+                { label: "Fact-Check & Grounding Audit", meta: "Ready to download", pct: 100 },
               ].map((row, i) => (
-                <div key={row.jp}>
+                <div key={row.label}>
                   <div className="mb-1.5 flex justify-between text-xs text-ink/60">
-                    <span className="font-jp font-medium">{row.jp}</span>
+                    <span className="font-jp font-medium">{row.label}</span>
                     <span className="font-mono text-ink/45">{row.meta}</span>
                   </div>
                   <div className="h-1.5 overflow-hidden rounded-full bg-black/[0.06]">
@@ -130,21 +128,18 @@ export function HeroSection() {
 const FEATURES = [
   {
     icon: SearchIcon,
-    jp: "ライブ市場調査",
     en: "Live Market Research",
-    body: "RedNote MCP と Tavily で、選択した市場を実際に調査。少なくとも3件の証拠が集まって初めて次に進みます。",
+    body: "Executes real-time research using RedNote MCP & Tavily Web Search. Collects live engagement signals before synthesizing copy.",
   },
   {
     icon: LanguagesIcon,
-    jp: "証拠に基づく現地化",
-    en: "Evidence-backed Localization",
-    body: "フック・情報順序・CTA・視覚表現を市場に合わせて再構成。ブランドの個性と事実はそのまま保ちます。",
+    en: "Evidence-Backed Localization",
+    body: "Re-engineers opening hooks, value propositions, CTAs, and visual specs for target platforms while preserving ground truth facts.",
   },
   {
     icon: PackageIcon,
-    jp: "キャンペーンパック",
-    en: "Downloadable Pack",
-    body: "ローカライズ済みコピー、証拠レポート、3枚のカルーセルPNG、構造化JSONを1つのZIPで書き出します。",
+    en: "Downloadable Campaign Pack",
+    body: "Exports complete market copy, evidence reports, AI campaign posters, and structured JSON bundles ready for deployment.",
   },
 ];
 
@@ -153,10 +148,10 @@ export function FeatureCards() {
     <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
       <div className="text-center">
         <h2 className="font-jp text-2xl font-bold tracking-tight text-ink md:text-3xl">
-          翻訳を、確かな現地化へ
+          Beyond Literal Translation
         </h2>
         <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-          Beyond literal translation
+          Market-Native Adaptation Pipeline
         </p>
       </div>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -173,11 +168,8 @@ export function FeatureCards() {
                 <f.icon className="h-6 w-6" />
               </span>
               <h3 className="mt-5 font-jp text-xl font-semibold text-ink">
-                {f.jp}
-              </h3>
-              <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-crimson">
                 {f.en}
-              </p>
+              </h3>
               <p className="mt-4 text-sm leading-relaxed text-ink/70">
                 {f.body}
               </p>
@@ -190,12 +182,12 @@ export function FeatureCards() {
 }
 
 const PIPELINE = [
-  { icon: FileTextIcon, jp: "日本語ソース", en: "Source Post" },
-  { icon: SearchIcon, jp: "市場調査", en: "Research" },
-  { icon: LanguagesIcon, jp: "現地化", en: "Localization" },
-  { icon: GlobeIcon, jp: "ビジュアル", en: "Visuals" },
-  { icon: CheckCircle2Icon, jp: "根拠チェック", en: "Fact Check" },
-  { icon: PackageIcon, jp: "キャンペーンパック", en: "Campaign Pack" },
+  { icon: FileTextIcon, en: "Source Copy" },
+  { icon: SearchIcon, en: "Vision & Research" },
+  { icon: LanguagesIcon, en: "Localization" },
+  { icon: GlobeIcon, en: "AI Poster Studio" },
+  { icon: CheckCircle2Icon, en: "Fact Audit" },
+  { icon: PackageIcon, en: "Campaign Bundle" },
 ];
 
 export function WorkflowDiagram() {
@@ -204,7 +196,7 @@ export function WorkflowDiagram() {
       <Card className="p-8 shadow-card">
         <div className="text-center">
           <h2 className="font-jp text-2xl font-bold tracking-tight text-ink md:text-3xl">
-            エージェント・パイプライン
+            Multi-Agent Swarm Workflow
           </h2>
           <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
             The bounded agent pipeline
@@ -223,10 +215,7 @@ export function WorkflowDiagram() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-crimson shadow-card">
                   <step.icon className="h-4 w-4" />
                 </span>
-                <span className="font-jp text-xs font-semibold text-ink">
-                  {step.jp}
-                </span>
-                <span className="text-[10px] uppercase tracking-wider text-ink/40">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink/80">
                   {step.en}
                 </span>
               </motion.div>
@@ -246,9 +235,9 @@ export function Footer() {
     <footer className="border-t border-black/[0.06] bg-canvas">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-sm text-ink/50 sm:flex-row sm:px-6">
         <span className="font-jp">
-          市場別キャンペーンエージェント · Market-Specific Campaign Agent
+          Visitor Campaign Localizer · Market-Specific Agent Swarm
         </span>
-        <span className="text-xs">Powered by AI</span>
+        <span className="text-xs">Powered by AI &amp; Qwen-VL</span>
       </div>
     </footer>
   );

@@ -46,7 +46,7 @@ export function StatusBadge({ status }: { status: StageStatus }) {
       {status === "running" && <Loader2Icon className="h-3 w-3 animate-spin" />}
       {status === "completed" && <CheckIcon className="h-3 w-3" />}
       {status === "failed" && <AlertTriangleIcon className="h-3 w-3" />}
-      {meta.jp}
+      {meta.en}
     </Badge>
   );
 }
@@ -88,10 +88,10 @@ export function AgentCard({
             </span>
             <div>
               <h3 className="font-jp text-sm font-semibold text-ink">
-                {stage.nameJp}
+                {stage.nameEn || stage.nameJp}
               </h3>
               <p className="text-[11px] uppercase tracking-wider text-ink/40">
-                {stage.nameEn}
+                {stage.nameJp}
               </p>
             </div>
           </div>
@@ -137,10 +137,10 @@ export function AgentTimeline({ stages }: { stages: PipelineStage[] }) {
     <div className="rounded-2xl border border-white/80 bg-white p-6 shadow-card">
       <div className="mb-3 flex items-center justify-between">
         <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">
-          進行状況 · Progress
+          Agent Swarm Progress
         </p>
         <span className="text-xs text-ink/50">
-          {doneCount} / {stages.length} 完了
+          {doneCount} / {stages.length} Completed
         </span>
       </div>
       <div className="flex items-center gap-2">
@@ -167,7 +167,7 @@ export function AgentTimeline({ stages }: { stages: PipelineStage[] }) {
       </div>
       {currentIndex >= 0 && (
         <p className="mt-3 font-jp text-xs text-ink/60">
-          現在のステージ：{stages[currentIndex].nameJp}
+          Current Stage: {stages[currentIndex].nameEn || stages[currentIndex].nameJp}
         </p>
       )}
     </div>

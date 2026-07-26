@@ -8,7 +8,6 @@ import {
   DownloadIcon,
   FileJson2Icon,
   FileTextIcon,
-  ImageIcon,
   AlertOctagonIcon,
   SparklesIcon,
   Loader2Icon,
@@ -33,7 +32,7 @@ export default function CampaignReviewPage() {
       try {
         setPack(JSON.parse(raw));
       } catch {
-        /* fallback below */
+        /* fallback */
       }
     }
   }, []);
@@ -98,11 +97,11 @@ export default function CampaignReviewPage() {
               className="mb-2 inline-flex items-center gap-1.5 text-xs font-medium text-ink/50 hover:text-ink"
             >
               <ArrowLeftIcon className="h-3.5 w-3.5" />
-              新しいキャンペーンを作成
+              Create Another Campaign
             </Link>
             <div>
               <h1 className="font-jp text-2xl font-bold tracking-tight text-ink md:text-3xl">
-                生成されたキャンペーンパック
+                Generated Campaign Deliverables
               </h1>
               <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
                 Campaign Pack · {pack?.target === "china-rednote" ? "China → RedNote" : "Singapore → Instagram"}
@@ -119,17 +118,17 @@ export default function CampaignReviewPage() {
             >
               {verdict?.passed ? (
                 <>
-                  <CheckCircle2Icon className="mr-1 h-3 w-3" /> GMI Guardian 事実検証合格
+                  <CheckCircle2Icon className="mr-1 h-3 w-3" /> Grounding Audit Passed
                 </>
               ) : (
                 <>
-                  <AlertOctagonIcon className="mr-1 h-3 w-3" /> 事実指摘あり
+                  <AlertOctagonIcon className="mr-1 h-3 w-3" /> Grounding Review Flagged
                 </>
               )}
             </Badge>
             <Button onClick={handleDownloadJson}>
               <DownloadIcon className="h-4 w-4 mr-1" />
-              JSONをダウンロード
+              Download JSON Bundle
             </Button>
           </div>
         </div>
@@ -138,7 +137,7 @@ export default function CampaignReviewPage() {
         {pack?.rationale && (
           <Card className="mt-6 border-indigo-100 bg-indigo-50/50 p-5 shadow-card">
             <h2 className="font-jp text-sm font-bold text-indigo-900 flex items-center gap-1.5">
-              💡 戦略的ポジショニング戦略 (Strategic Rationale)
+              💡 Strategic Positioning Rationale
             </h2>
             <p className="mt-1.5 text-xs leading-relaxed text-indigo-800">
               {pack.rationale}
@@ -152,10 +151,10 @@ export default function CampaignReviewPage() {
             <Card className="p-6 shadow-card">
               <div className="mb-4">
                 <h2 className="font-jp text-lg font-bold text-ink">
-                  キャンペーンビジュアル仕様 &amp; AIポスター
+                  Visual Specs &amp; AI Poster Studio
                 </h2>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-                  Campaign Visual Spec &amp; AI Image Generation
+                  Visual Specs &amp; Wanx/DALL-E Poster Studio
                 </p>
               </div>
 
@@ -165,7 +164,7 @@ export default function CampaignReviewPage() {
                     <Badge className="bg-indigo-100 text-indigo-800 border-none text-[10px]">
                       Aspect Ratio: {visual.aspectRatio || "3:4"}
                     </Badge>
-                    <span className="text-xs text-ink/50 font-medium">1-Slide Visual Spec</span>
+                    <span className="text-xs text-ink/50 font-medium">Visual Poster Specification</span>
                   </div>
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-crimson block mb-0.5">
@@ -203,12 +202,12 @@ export default function CampaignReviewPage() {
                       {generatingImage ? (
                         <>
                           <Loader2Icon className="mr-2 h-4 w-4 animate-spin" />
-                          AIポスター画像を生成中 (Wanx/DALL-E)...
+                          Generating AI Poster (Wanx/DALL-E)...
                         </>
                       ) : (
                         <>
                           <SparklesIcon className="mr-2 h-4 w-4" />
-                          🎨 ローカライズAIポスター画像を生成 (Generate AI Poster)
+                          🎨 Generate Localized AI Poster Image
                         </>
                       )}
                     </Button>
@@ -224,7 +223,7 @@ export default function CampaignReviewPage() {
                       <div className="mt-4 rounded-xl border border-purple-200 bg-purple-50/50 p-3 text-center">
                         <p className="mb-2 text-xs font-bold text-purple-900 flex items-center justify-center gap-1">
                           <SparklesIcon className="h-3.5 w-3.5 text-purple-600" />
-                          生成されたAIポスター画像 (Generated AI Poster)
+                          Generated AI Campaign Poster
                         </p>
                         <div className="overflow-hidden rounded-lg border border-purple-300 shadow-sm bg-black">
                           <img
@@ -241,7 +240,7 @@ export default function CampaignReviewPage() {
                             className="inline-flex items-center gap-1 text-xs font-bold text-purple-700 hover:underline"
                           >
                             <ExternalLinkIcon className="h-3.5 w-3.5" />
-                            高解像度で開く
+                            Open High-Resolution Poster
                           </a>
                         </div>
                       </div>
@@ -249,14 +248,14 @@ export default function CampaignReviewPage() {
                   </div>
                 </div>
               ) : (
-                <p className="text-xs text-ink/50">ビジュアル仕様が読み込めませんでした。</p>
+                <p className="text-xs text-ink/50">Visual specs not loaded.</p>
               )}
             </Card>
 
             <Card className="p-6 shadow-card">
               <div className="mb-4">
                 <h2 className="font-jp text-lg font-bold text-ink">
-                  ダウンロード内容
+                  Deliverable Bundle Contents
                 </h2>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
                   Bundle contents
@@ -268,7 +267,7 @@ export default function CampaignReviewPage() {
                     <FileJson2Icon className="h-4 w-4" />
                   </span>
                   <span className="font-jp text-sm text-ink">
-                    構造化キャンペーンJSON (完全データ)
+                    Structured Campaign JSON Pack (Complete Export)
                   </span>
                 </li>
                 <li className="flex items-center gap-3 rounded-2xl border border-black/[0.06] bg-canvas px-4 py-3">
@@ -276,13 +275,13 @@ export default function CampaignReviewPage() {
                     <FileTextIcon className="h-4 w-4" />
                   </span>
                   <span className="font-jp text-sm text-ink">
-                    コピー &amp; ハッシュタグ &amp; 予約CTA
+                    Copy, Hashtags, and Verified Booking CTA
                   </span>
                 </li>
               </ul>
               <Button className="mt-4 w-full" onClick={handleDownloadJson}>
                 <DownloadIcon className="h-4 w-4 mr-1" />
-                JSONパックをダウンロード
+                Download JSON Bundle
               </Button>
             </Card>
           </div>
@@ -292,7 +291,7 @@ export default function CampaignReviewPage() {
             <Card className="p-6 shadow-card">
               <div className="mb-4">
                 <h2 className="font-jp text-lg font-bold text-ink">
-                  ローカライズ済みコピー
+                  Localized Campaign Copy
                 </h2>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
                   Localized Copy
@@ -303,14 +302,14 @@ export default function CampaignReviewPage() {
                 <div className="space-y-4">
                   <div className="rounded-xl bg-canvas p-4 border border-black/5">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-crimson block mb-1">
-                      タイトル / Title
+                      Campaign Headline / Title
                     </span>
                     <p className="font-jp text-sm font-bold text-ink">{copy.title}</p>
                   </div>
 
                   <div className="rounded-xl bg-canvas p-4 border border-black/5">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-crimson block mb-1">
-                      本文 / Body
+                      Post Body / Caption
                     </span>
                     <p className="font-jp text-xs leading-relaxed text-ink whitespace-pre-wrap">
                       {copy.body}
@@ -319,7 +318,7 @@ export default function CampaignReviewPage() {
 
                   <div className="rounded-xl bg-emerald-50/60 p-4 border border-emerald-100">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700 block mb-1">
-                      予約 CTA / Call to Action
+                      Call to Action (CTA)
                     </span>
                     <p className="font-jp text-xs font-bold text-emerald-900">
                       👉 {copy.callToAction}
@@ -329,7 +328,7 @@ export default function CampaignReviewPage() {
                   {copy.hashtags?.length > 0 && (
                     <div className="rounded-xl bg-canvas p-4 border border-black/5">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-crimson block mb-2">
-                        ハッシュタグ / Hashtags
+                        Hashtags
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {copy.hashtags.map((h: string, idx: number) => (
@@ -345,7 +344,7 @@ export default function CampaignReviewPage() {
                   )}
                 </div>
               ) : (
-                <p className="text-xs text-ink/50">ローカライズコピーを読み込めませんでした。</p>
+                <p className="text-xs text-ink/50">Localized copy not loaded.</p>
               )}
             </Card>
           </div>
@@ -355,7 +354,7 @@ export default function CampaignReviewPage() {
         <section className="mt-10">
           <div className="mb-4">
             <h2 className="font-jp text-xl font-bold tracking-tight text-ink">
-              ライブ市場証拠 &amp; 発見されたシグナル
+              Live Market Evidence &amp; Discovered Signals
             </h2>
             <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
               Live Evidence &amp; Discovered Market Signals

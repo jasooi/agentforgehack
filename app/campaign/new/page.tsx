@@ -34,10 +34,10 @@ export default function CampaignNewPage() {
     "https://mindfulnessjourneys-japan.com/japanologyvideo"
   );
   const [businessName, setBusinessName] = useState("KANA HATTORI (服部 佳奈)");
-  const [category, setCategory] = useState("英語 全国通訳案内士 · 茶道 裏千家 準教授");
-  const [location, setLocation] = useState("大阪 / 京都");
+  const [category, setCategory] = useState("Licensed Interpreter Guide · Urasenke Tea Associate Professor");
+  const [location, setLocation] = useState("Osaka / Kyoto, Japan");
   const [details, setDetails] = useState(
-    "海外富裕層VIPの心を掴む、本質的な日本文化の教養とおもてなし\n2009年〜世界の富裕層VIPをおもてなし\n講座受講生 延べ1,400名以上、外部講座/研修登壇 50回以上\n茶道/能/狂言/三味線/日舞/和菓子を自ら学び続け、実体験に基づく生きた和の教養\n外国人向け茶道体験と和菓子作り体験（練り切り「花火」など季節の和菓子）"
+    "Authentic Japanese cultural education & hospitality for global VIPs\nHosting high-net-worth VIPs since 2009\n1,400+ workshop students, 50+ corporate seminars\nLived tea ceremony, Noh, Kyogen, Shamisen, Japanese dance & Wagashi experience\nPrivate tea ceremony & hands-on Wagashi making (Nerikiri Hanabi seasonal sweet)"
   );
 
   // Multi-Image State
@@ -136,7 +136,7 @@ export default function CampaignNewPage() {
         name: businessName,
         category,
         location,
-        hours: "完全予約制",
+        hours: "By Private Reservation",
         trustedFacts: details
           .split("\n")
           .map((s) => s.trim())
@@ -159,15 +159,14 @@ export default function CampaignNewPage() {
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <div>
           <h1 className="font-jp text-2xl font-bold tracking-tight text-ink md:text-3xl">
-            キャンペーンを作成
+            Create Localized Campaign
           </h1>
           <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
             New localization request
           </p>
         </div>
         <p className="mt-2 max-w-2xl text-sm text-ink/60">
-          日本語のソース投稿・複数画像・予約URL・ターゲットを選ぶと、マルチエージェントが
-          市場をライブ調査し、証拠に基づくキャンペーンを生成します。
+          Provide Japanese source posts, photos, booking URL, and target market. The multi-agent swarm will conduct live market research and synthesize an evidence-grounded campaign.
         </p>
 
         <form className="mt-8 grid gap-6 lg:grid-cols-2" onSubmit={handleSubmit}>
@@ -176,15 +175,15 @@ export default function CampaignNewPage() {
             <Card className="p-6 shadow-card">
               <div className="mb-4">
                 <h2 className="font-jp text-lg font-bold text-ink">
-                  ソース投稿 &amp; 複数画像
+                  Source Copy &amp; Multi-Image Visuals
                 </h2>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
-                  Source Post &amp; Multi-Image Vision
+                  Source Post &amp; Qwen-VL Multi-Image Analysis
                 </p>
               </div>
 
               <label className="mb-2 block font-jp text-sm font-medium text-ink">
-                キャンペーン画像 (複数アップロード可 · Qwen-VLビジョンAI解析)
+                Campaign Images (Multi-image upload · Qwen-VL Vision AI)
               </label>
 
               <input
@@ -208,10 +207,10 @@ export default function CampaignNewPage() {
                 </span>
                 <p className="text-xs font-medium text-ink">
                   <UploadIcon className="mr-1 inline h-3.5 w-3.5" />
-                  画像を選択 (複数選択可) または ドラッグ＆ドロップ
+                  Select Images (Multiple allowed) or Drag &amp; Drop
                 </p>
                 <p className="mt-0.5 text-[11px] text-ink/40">
-                  JPG / PNG / WebP（Qwen-VLが全画像をAI解析）
+                  JPG / PNG / WebP (Qwen-VL analyzes all photos sequentially)
                 </p>
               </label>
 
@@ -219,7 +218,7 @@ export default function CampaignNewPage() {
               <div className="mt-3 flex gap-2">
                 <input
                   type="url"
-                  placeholder="https://..."
+                  placeholder="Paste image URL (https://...)"
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
                   className="flex-1 rounded-xl border border-black/10 px-3 py-1.5 text-xs outline-none focus:border-crimson"
@@ -231,7 +230,7 @@ export default function CampaignNewPage() {
                   onClick={addUrlImage}
                   className="text-xs"
                 >
-                  <PlusIcon className="mr-1 h-3 w-3" /> 画像URLを追加
+                  <PlusIcon className="mr-1 h-3 w-3" /> + Add Image URL
                 </Button>
               </div>
 
@@ -239,7 +238,7 @@ export default function CampaignNewPage() {
               {images.length > 0 && (
                 <div className="mt-4 space-y-2">
                   <span className="text-xs font-semibold text-ink/70">
-                    アップロード済み画像 ({images.length}枚)
+                    Uploaded Source Images ({images.length})
                   </span>
                   <div className="grid grid-cols-3 gap-2">
                     {images.map((img, idx) => (
@@ -259,7 +258,7 @@ export default function CampaignNewPage() {
                           type="button"
                           onClick={() => removeImage(idx)}
                           className="absolute right-1 top-1 rounded-full bg-red-600/80 p-1 text-white opacity-90 transition-opacity hover:bg-red-700"
-                          title="削除"
+                          title="Remove"
                         >
                           <XIcon className="h-3 w-3" />
                         </button>
@@ -275,7 +274,7 @@ export default function CampaignNewPage() {
                     htmlFor="source"
                     className="font-jp text-sm font-medium text-ink"
                   >
-                    日本語ソース投稿
+                    Japanese Source Copy / Post Text
                   </label>
                   <span
                     className={`text-xs ${
@@ -292,7 +291,7 @@ export default function CampaignNewPage() {
                   rows={7}
                   maxLength={MAX_CHARS}
                   className="w-full resize-none rounded-2xl border border-black/[0.1] bg-white p-4 font-jp text-sm leading-relaxed text-ink outline-none focus:border-crimson/40 focus:ring-4 focus:ring-crimson/10"
-                  placeholder="日本語の投稿テキストを貼り付けてください"
+                  placeholder="Paste original Japanese post or workshop copy..."
                   required
                 />
               </div>
@@ -304,7 +303,7 @@ export default function CampaignNewPage() {
             <Card className="p-6 shadow-card">
               <div className="mb-4">
                 <h2 className="font-jp text-lg font-bold text-ink">
-                  ターゲット市場
+                  Target Platform &amp; Market
                 </h2>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
                   Campaign Target
@@ -335,10 +334,10 @@ export default function CampaignNewPage() {
                         {t.platform.slice(0, 2)}
                       </span>
                       <p className="mt-3 font-jp text-sm font-semibold text-ink">
-                        {t.marketJp} → {t.platform}
+                        {t.market} → {t.platform}
                       </p>
                       <p className="mt-0.5 text-xs text-ink/50">
-                        出力：{t.languageJp}
+                        Language: {t.language}
                       </p>
                     </button>
                   );
@@ -349,7 +348,7 @@ export default function CampaignNewPage() {
             <Card className="p-6 shadow-card">
               <div className="mb-4">
                 <h2 className="font-jp text-lg font-bold text-ink">
-                  ビジネス・キャンペーン詳細
+                  Business &amp; Campaign Details
                 </h2>
                 <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-crimson">
                   Business Details
@@ -359,7 +358,7 @@ export default function CampaignNewPage() {
               <div className="grid gap-3 sm:grid-cols-2 mb-4">
                 <div>
                   <label className="mb-1 block text-xs font-medium text-ink/70">
-                    店舗・事業者名
+                    Business / Master Name
                   </label>
                   <input
                     type="text"
@@ -371,7 +370,7 @@ export default function CampaignNewPage() {
                 </div>
                 <div>
                   <label className="mb-1 block text-xs font-medium text-ink/70">
-                    カテゴリ
+                    Category
                   </label>
                   <input
                     type="text"
@@ -387,7 +386,7 @@ export default function CampaignNewPage() {
                 htmlFor="booking"
                 className="mb-2 block font-jp text-sm font-medium text-ink"
               >
-                予約URL（必須）
+                Official Booking URL (Required)
               </label>
               <div className="relative mb-4">
                 <LinkIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/30" />
@@ -406,7 +405,7 @@ export default function CampaignNewPage() {
                 htmlFor="details"
                 className="mb-2 block font-jp text-sm font-medium text-ink"
               >
-                事実行実リスト (1行に1つの事実)
+                Verified Facts List (1 Fact Per Line)
               </label>
               <textarea
                 id="details"
@@ -414,16 +413,16 @@ export default function CampaignNewPage() {
                 onChange={(e) => setDetails(e.target.value)}
                 rows={5}
                 className="w-full resize-none rounded-2xl border border-black/[0.1] bg-white p-3 font-jp text-xs text-ink outline-none focus:border-crimson/40 focus:ring-4 focus:ring-crimson/10"
-                placeholder="例：裏千家準教授、2009年〜VIPおもてなし、和菓子作り体験"
+                placeholder="Example: Urasenke Associate Professor, hosting VIPs since 2009, Wagashi tea ceremony"
               />
             </Card>
 
             <div className="rounded-2xl border border-crimson/10 bg-crimson-soft/60 p-5">
               <p className="flex items-start gap-2 text-xs leading-relaxed text-ink/70">
                 <Badge className="shrink-0 border-crimson/20 bg-crimson-soft text-crimson">
-                  マルチエージェント
+                  Multi-Agent Swarm
                 </Badge>
-                Qwen-VL、Qwen思考型リサーチ、および GMI Guardian によるリアルタイム根拠監査を実行します。
+                Executes Qwen-VL vision analysis, Qwen reasoning research, and real-time GMI Guardian fact auditing.
               </p>
             </div>
 
@@ -434,7 +433,7 @@ export default function CampaignNewPage() {
               className="w-full"
             >
               <SparklesIcon className="h-4 w-4" />
-              キャンペーンを生成 (リアルタイムSSE)
+              🚀 Launch Agent Swarm Localization (Live SSE)
             </Button>
           </div>
         </form>

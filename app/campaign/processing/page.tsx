@@ -20,28 +20,28 @@ const INITIAL_STAGES: PipelineStage[] = [
   {
     id: "s1",
     nameJp: "信頼できる事実の抽出と検証",
-    nameEn: "Extract & validate Trusted Facts",
+    nameEn: "Extract & Validate Ground Truth Facts",
     status: "pending",
     logs: [],
   },
   {
     id: "s2",
     nameJp: "市場エビデンスのリサーチ",
-    nameEn: "Search live market evidence",
+    nameEn: "Search Live Market Evidence",
     status: "pending",
     logs: [],
   },
   {
     id: "s3",
     nameJp: "ローカライズコピーの生成",
-    nameEn: "Synthesize localized campaign copy",
+    nameEn: "Synthesize Localized Campaign Copy",
     status: "pending",
     logs: [],
   },
   {
     id: "s4",
     nameJp: "GMI Guardian 事実監査",
-    nameEn: "Fact-check with GMI Guardian",
+    nameEn: "Fact-Check with GMI Guardian",
     status: "pending",
     logs: [],
   },
@@ -70,13 +70,13 @@ export default function CampaignProcessingPage() {
         target: "china-rednote",
         business: {
           name: "KANA HATTORI",
-          category: "英語 全国通訳案内士 · 茶道 裏千家 準教授",
-          location: "大阪 / 京都",
-          hours: "完全予約制",
+          category: "Licensed Interpreter Guide · Tea Ceremony Associate Professor",
+          location: "Osaka / Kyoto",
+          hours: "By Reservation",
           trustedFacts: [
-            "海外富裕層VIPの心を掴む、本質的な日本文化の教養とおもてなし",
-            "2009年〜世界の富裕層VIPをおもてなし",
-            "練り切り「花火」など季節の和菓子と外国人向け茶道手ほどき",
+            "Authentic Japanese cultural education & hospitality for global VIPs",
+            "Hosting high-net-worth VIPs since 2009",
+            "Tea ceremony & seasonal Wagashi making experiences",
           ],
         },
         sourceCopyJa:
@@ -104,11 +104,11 @@ export default function CampaignProcessingPage() {
       prev.map((s) => {
         if (s.id === "s0") {
           return hasImages
-            ? { ...s, status: "running", logs: ["Qwen-VL ビジョン解析エンジンを初期化中..."] }
-            : { ...s, status: "completed", logs: ["画像なし：ビジョン解析をスキップ"] };
+            ? { ...s, status: "running", logs: ["Initializing Qwen-VL Vision Engine..."] }
+            : { ...s, status: "completed", logs: ["No source images uploaded — skipped Vision Analysis"] };
         }
         if (s.id === "s1") {
-          return { ...s, status: "running", logs: ["ビジネス基本事実とソース投稿を読み込み中..."] };
+          return { ...s, status: "running", logs: ["Extracting verified facts & source text..."] };
         }
         return s;
       })
@@ -234,7 +234,7 @@ export default function CampaignProcessingPage() {
             <div className="flex items-center gap-2">
               <Loader2Icon className="h-5 w-5 animate-spin text-crimson" />
               <h1 className="font-jp text-2xl font-bold text-ink">
-                {done ? "キャンペーンを生成しました" : "エージェント・スウォーム実行中"}
+                {done ? "Campaign Generation Complete!" : "Agent Swarm Executing..."}
               </h1>
             </div>
             <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-crimson">
@@ -245,7 +245,7 @@ export default function CampaignProcessingPage() {
             <p className="font-mono text-2xl font-bold text-ink">
               {elapsed}s
             </p>
-            <p className="text-xs text-ink/40">リアルタイム進捗</p>
+            <p className="text-xs text-ink/40">Elapsed Time</p>
           </div>
         </div>
 
@@ -253,7 +253,7 @@ export default function CampaignProcessingPage() {
           <Card className="mt-6 border-red-200 bg-red-50 p-4 text-red-700">
             <div className="flex items-center gap-2 font-bold text-sm">
               <AlertTriangleIcon className="h-4 w-4" />
-              エラーが発生しました
+              An error occurred during execution
             </div>
             <p className="mt-1 text-xs">{error}</p>
             <Button
@@ -264,7 +264,7 @@ export default function CampaignProcessingPage() {
                 window.location.reload();
               }}
             >
-              再実行する
+              Retry Execution
             </Button>
           </Card>
         )}
@@ -281,7 +281,7 @@ export default function CampaignProcessingPage() {
 
         <div className="mt-8 flex justify-end">
           <Button variant="outline" onClick={() => router.push("/campaign/review")}>
-            レビュー画面へ <ArrowRightIcon className="ml-1 h-3.5 w-3.5" />
+            View Deliverables <ArrowRightIcon className="ml-1 h-3.5 w-3.5" />
           </Button>
         </div>
       </main>

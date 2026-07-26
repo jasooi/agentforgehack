@@ -24,59 +24,59 @@ export const CAMPAIGN_TARGETS: CampaignTarget[] = [
   {
     key: "china",
     market: "Mainland China",
-    marketJp: "中国本土",
+    marketJp: "Mainland China",
     platform: "RedNote",
-    platformJp: "RedNote（小紅書）",
+    platformJp: "RedNote (Xiaohongshu)",
     language: "Simplified Chinese",
-    languageJp: "簡体字中国語",
+    languageJp: "Simplified Chinese",
     research: "RedNote MCP · Daytona",
     accent: "#FA5D00",
   },
   {
     key: "singapore",
     market: "Singapore",
-    marketJp: "シンガポール",
+    marketJp: "Singapore",
     platform: "Instagram",
     platformJp: "Instagram",
     language: "English",
-    languageJp: "英語",
+    languageJp: "English",
     research: "Tavily Web Search",
     accent: "#2B4C6F",
   },
 ];
 
 export const BUSINESS_PROFILE: BusinessProfile = {
-  name: "清水焼 陶芸工房 洛山",
+  name: "Kiyomizu Pottery Studio Rakuzan",
   nameEn: "Kiyomizu Pottery Studio Rakuzan",
-  category: "京焼・清水焼 伝統工芸体験工房",
+  category: "Traditional Kiyomizu Pottery & Ceramic Workshop",
   categoryEn: "Traditional Kiyomizu Pottery & Ceramic Workshop",
   descriptionJp:
-    "京都・清水寺参道にある創業120年の伝統窯元。伝統工芸士による本格的なろくろ・手ひねり体験を提供。海外からの旅行者へ英語で日本の陶芸文化と職人技をお伝えします。",
-  location: "京都・清水",
-  address: "京都市東山区清水1丁目（清水寺徒歩5分）",
-  hours: "10:00 - 18:00（水曜定休）",
-  duration: "90分間本格体験",
-  price: "お一人様 6,500円（焼成・海外配送代込）",
-  languages: "日本語・英語対応",
+    "A 120-year-old traditional pottery kiln studio located along the approach to Kiyomizu-dera Temple in Kyoto. Master craftspeople provide authentic wheel-throwing and hand-shaping ceramic workshops, guiding overseas visitors in English.",
+  location: "Kyoto · Kiyomizu",
+  address: "1-chome Kiyomizu, Higashiyama-ku, Kyoto (5-min walk from Kiyomizu-dera)",
+  hours: "10:00 - 18:00 (Closed Wednesdays)",
+  duration: "90-minute authentic workshop",
+  price: "6,500 JPY per person (includes firing & overseas shipping)",
+  languages: "Japanese & English guided",
   bookingUrl: "https://kiyomizu-rakuzan.example.jp/book",
   fictional: false,
 };
 
 export const TRUSTED_FACTS: TrustedFact[] = [
-  { label: "Studio", labelJp: "工房名", value: "清水焼 陶芸工房 洛山" },
-  { label: "Master", labelJp: "指導", value: "京都府伝統工芸士・伝統窯元職人" },
-  { label: "Price", labelJp: "料金", value: "90分体験 6,500円（焼成・海外発送代込）" },
-  { label: "Languages", labelJp: "対応言語", value: "日本語・英語（英語ガイド常駐）" },
-  { label: "Access", labelJp: "アクセス", value: "京都市東山区清水（清水寺徒歩5分）" },
-  { label: "Booking", labelJp: "予約案内", value: "要事前Web予約・カード決済対応" },
+  { label: "Studio", labelJp: "Studio Name", value: "Kiyomizu Pottery Studio Rakuzan" },
+  { label: "Master", labelJp: "Instruction", value: "Kyoto Certified Traditional Craftsman & Kiln Artisan" },
+  { label: "Price", labelJp: "Price", value: "90-min workshop 6,500 JPY (includes firing & worldwide shipping)" },
+  { label: "Languages", labelJp: "Languages", value: "Japanese & English (English guides on site)" },
+  { label: "Access", labelJp: "Access", value: "Higashiyama, Kyoto (5-min walk from Kiyomizu-dera)" },
+  { label: "Booking", labelJp: "Booking", value: "Advance web reservation required · Card payment accepted" },
 ];
 
-export const SAMPLE_SOURCE_POST = `京都・東山の伝統窯元で、清水焼のろくろ体験をしてみませんか。創業120年の工房で職人が丁寧にお教えします。所要時間 約90分／料金 ¥6,500（海外配送可）`;
+export const SAMPLE_SOURCE_POST = `Would you like to experience Kiyomizu pottery wheel throwing at a traditional 120-year-old kiln in Higashiyama, Kyoto? Guided directly by certified master artisans. Approx. 90 mins / ¥6,500 per person (includes worldwide shipping available).`;
 
 export const RECENT_CAMPAIGNS: CampaignSummary[] = [
   {
     id: "c-201",
-    titleJp: "清水焼 陶芸手ひねり体験キャンペーン",
+    titleJp: "Kiyomizu Pottery Hand-Shaping Experience",
     titleEn: "Kiyomizu Pottery Craft Experience",
     target: "china",
     status: "completed",
@@ -85,7 +85,7 @@ export const RECENT_CAMPAIGNS: CampaignSummary[] = [
   },
   {
     id: "c-202",
-    titleJp: "京友禅 伝統着物染色ワークショップ",
+    titleJp: "Kyoto Yuzen Silk Dyeing Workshop",
     titleEn: "Kyoto Yuzen Silk Dyeing Workshop",
     target: "singapore",
     status: "completed",
@@ -94,7 +94,7 @@ export const RECENT_CAMPAIGNS: CampaignSummary[] = [
   },
   {
     id: "c-203",
-    titleJp: "西陣織 帯織り体験特集",
+    titleJp: "Nishijin Textile Weaving Feature",
     titleEn: "Nishijin Textile Weaving Feature",
     target: "china",
     status: "incomplete",
@@ -104,44 +104,44 @@ export const RECENT_CAMPAIGNS: CampaignSummary[] = [
 ];
 
 export const ACTIVITY: ActivityEntry[] = [
-  { id: "a1", titleJp: "清水焼陶芸体験の証拠レポートを生成", time: "2時間前", stage: "Evidence Report" },
-  { id: "a2", titleJp: "5件のライブ市場証拠を取得（陶芸体験ニーズ）", time: "2時間前", stage: "Live Research" },
-  { id: "a3", titleJp: "RedNote 向け陶芸検索を計画", time: "昨日", stage: "Query Planning" },
-  { id: "a4", titleJp: "清水焼工房のプロフィールと事実を抽出", time: "3日前", stage: "Trusted Facts" },
+  { id: "a1", titleJp: "Generated Evidence Report for Kiyomizu Pottery Experience", time: "2 hours ago", stage: "Evidence Report" },
+  { id: "a2", titleJp: "Retrieved 5 live market evidence items (Pottery interest)", time: "2 hours ago", stage: "Live Research" },
+  { id: "a3", titleJp: "Planned RedNote pottery research queries", time: "Yesterday", stage: "Query Planning" },
+  { id: "a4", titleJp: "Extracted studio profile & trusted facts", time: "3 days ago", stage: "Trusted Facts" },
 ];
 
 export const PIPELINE_STAGES: PipelineStage[] = [
   {
     id: "s1",
-    nameJp: "信頼できる事実の抽出と検証",
+    nameJp: "Extract & Validate Trusted Facts",
     nameEn: "Extract & validate Trusted Facts",
     status: "completed",
-    logs: ["プロフィール事実を抽出", "実績・教養内容・予約URLを検証済み"],
+    logs: ["Extracted profile facts", "Verified credentials, workshop content & booking URL"],
   },
   {
     id: "s2",
-    nameJp: "検索クエリの計画",
+    nameJp: "Plan Target-Specific Queries",
     nameEn: "Plan target-specific queries",
     status: "completed",
-    logs: ["ターゲット向け検索クエリを生成", "個人情報は保護済み"],
+    logs: ["Generated market research queries", "Privacy and PII safeguards checked"],
   },
   {
     id: "s3",
-    nameJp: "市場エビデンスの収集",
+    nameJp: "Gather Live Market Evidence",
     nameEn: "Search current market evidence",
     status: "running",
-    logs: ["RedNote MCP に接続中", "保存数上位投稿を分析中…"],
+    logs: ["Connecting to RedNote MCP", "Analyzing top saved posts..."],
   },
   {
     id: "s4",
-    nameJp: "合成・生成・根拠チェック",
+    nameJp: "Synthesize & Fact-Check Grounding",
     nameEn: "Synthesize, generate & validate grounding",
     status: "pending",
     logs: [],
   },
   {
     id: "s5",
-    nameJp: "アセットとダウンロードの生成",
+    nameJp: "Render Assets & Generate Bundle",
     nameEn: "Render assets & download bundle",
     status: "pending",
     logs: [],
@@ -152,10 +152,10 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
   {
     id: "e1",
     provider: "RedNote",
-    title: "京都清水烧 陶艺捏陶体验小红书爆款",
+    title: "Kyoto Kiyomizu Pottery Experience Trending RedNote Note",
     url: "rednote://note/9921011",
     excerpt:
-      "将拉胚完成品放在第一张图，附带预约指引的笔记保存率极高。",
+      "Posts showing finished thrown pottery in the cover slide with clear booking instructions achieve high save rates.",
     publishedAt: "2026-07-22",
     retrievedAt: "2026-07-25 14:00 JST",
     engagement: { saves: 4210, likes: 9800, comments: 340 },
@@ -165,10 +165,10 @@ export const EVIDENCE_ITEMS: EvidenceItem[] = [
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
   {
-    dimensionJp: "想定読者のニーズ",
+    dimensionJp: "Audience Needs",
     dimensionEn: "Audience needs",
-    source: "受講生向け報告",
-    target: "海外個人旅行者：予約のしやすさと体験価値",
+    source: "Domestic student focus",
+    target: "Overseas FIT travelers: Ease of booking & authentic experience value",
   },
 ];
 
